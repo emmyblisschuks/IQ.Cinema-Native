@@ -258,10 +258,10 @@ export function UploadSlot({
       <View className="rounded-lg border border-border bg-surface p-3.5">
         <View className="flex-row items-center gap-2.5">
           <CheckCircle2 size={20} color={colors.pink} />
-          <Text className="flex-1 text-[13.5px] font-medium text-text">{t(doneKey)}</Text>
+          <Text className="flex-1 text-subhead font-medium text-text">{t(doneKey)}</Text>
         </View>
         <Pressable onPress={reset} className="mt-2.5 self-start" hitSlop={8}>
-          <Text className="text-[13px] font-semibold text-pink">{t("wiz.video.replace")}</Text>
+          <Text className="text-subhead font-semibold text-pink">{t("wiz.video.replace")}</Text>
         </Pressable>
       </View>
     );
@@ -292,27 +292,27 @@ export function UploadSlot({
           <View className="flex-row gap-3">
             <Pressable onPress={pickFromGallery} disabled={phase === "checking"} className="flex-1 flex-row items-center justify-center gap-2 rounded-lg border border-dashed border-border bg-surface py-4" style={{ opacity: phase === "checking" ? 0.6 : 1 }}>
               <Icon as={Images} size={18} tone="pink" />
-              <Text className="text-[13.5px] font-medium text-text">{t("upload.fromGallery")}</Text>
+              <Text className="text-subhead font-medium text-text">{t("upload.fromGallery")}</Text>
             </Pressable>
             <Pressable onPress={pickFromFiles} disabled={phase === "checking"} className="flex-1 flex-row items-center justify-center gap-2 rounded-lg border border-dashed border-border bg-surface py-4" style={{ opacity: phase === "checking" ? 0.6 : 1 }}>
               <Icon as={FolderOpen} size={18} tone="pink" />
-              <Text className="text-[13.5px] font-medium text-text">{t("upload.fromFiles")}</Text>
+              <Text className="text-subhead font-medium text-text">{t("upload.fromFiles")}</Text>
             </Pressable>
           </View>
-          <Text className="text-[12px] text-muted">{phase === "checking" ? t("upload.checkingVideo") : t("wiz.video.hint", { max: kind.maxLabel })}</Text>
+          <Text className="text-footnote text-muted">{phase === "checking" ? t("upload.checkingVideo") : t("wiz.video.hint", { max: kind.maxLabel })}</Text>
         </View>
       ) : null}
 
       {/* picked file summary */}
       {picked && (phase === "ready" || phase === "error") ? (
         <View className="rounded-lg border border-border bg-surface p-3.5">
-          <Text className="text-[13.5px] font-semibold text-text">{problem ? t("wiz.video.chooseOther") : t("wiz.video.ready")}</Text>
-          <Text className="mt-1 text-[12.5px] text-muted">
+          <Text className="text-subhead font-semibold text-text">{problem ? t("wiz.video.chooseOther") : t("wiz.video.ready")}</Text>
+          <Text className="mt-1 text-footnote text-muted">
             {t("wiz.video.fileMeta", { len: formatDuration(picked.duration), w: picked.width, h: picked.height, size: formatBytes(picked.size) })}
           </Text>
-          {problem ? <Text className="mt-2 text-[12.5px] text-crimson">{problem}</Text> : null}
-          {!problem && picked.fastStart === false ? <Text className="mt-2 text-[12px] text-pink">{t("upload.warn.fastStart")}</Text> : null}
-          {cancelledNote ? <Text className="mt-2 text-[12px] text-muted">{t("wiz.video.cancelledNote")}</Text> : null}
+          {problem ? <Text className="mt-2 text-footnote text-crimson">{problem}</Text> : null}
+          {!problem && picked.fastStart === false ? <Text className="mt-2 text-footnote text-pink">{t("upload.warn.fastStart")}</Text> : null}
+          {cancelledNote ? <Text className="mt-2 text-footnote text-muted">{t("wiz.video.cancelledNote")}</Text> : null}
           {phase === "ready" ? (
             <View className="mt-3 gap-2">
               {!problem ? (
@@ -321,46 +321,46 @@ export function UploadSlot({
                 </Button>
               ) : null}
               <Pressable onPress={reset} hitSlop={8} className="self-center py-1">
-                <Text className="text-[13px] font-semibold text-pink">{t("wiz.video.chooseOther")}</Text>
+                <Text className="text-subhead font-semibold text-pink">{t("wiz.video.chooseOther")}</Text>
               </Pressable>
-              {!online ? <Text className="text-center text-[12px] text-muted">{t("upload.offline")}</Text> : null}
+              {!online ? <Text className="text-center text-footnote text-muted">{t("upload.offline")}</Text> : null}
             </View>
           ) : null}
         </View>
       ) : null}
 
       {/* a problem with the file picked on the idle screen (couldn't read it, no permission…) */}
-      {phase === "idle" && problem ? <Text className="text-[12.5px] text-crimson">{problem}</Text> : null}
+      {phase === "idle" && problem ? <Text className="text-footnote text-crimson">{problem}</Text> : null}
 
       {/* live progress */}
       {uploading || phase === "preview" || phase === "saving" ? (
         <View className="rounded-lg border border-border bg-surface p-4">
           <View className="flex-row items-end justify-between">
-            <Text className="font-display text-[26px] font-semibold text-text" style={{ fontVariant: ["tabular-nums"] }}>
+            <Text className="font-display text-title-2 font-semibold text-text" style={{ fontVariant: ["tabular-nums"] }}>
               {uploading ? `${pct}%` : "100%"}
             </Text>
             {uploading ? (
               <Pressable onPress={cancel} hitSlop={8} className="flex-row items-center gap-1.5 pb-1">
                 <Icon as={X} size={14} tone="muted" />
-                <Text className="text-[12.5px] font-semibold text-muted">{t("wiz.video.cancel")}</Text>
+                <Text className="text-footnote font-semibold text-muted">{t("wiz.video.cancel")}</Text>
               </Pressable>
             ) : null}
           </View>
           <View className="mt-2 h-2.5 overflow-hidden rounded-full bg-surface-raised">
             <View className="h-full rounded-full bg-pink" style={{ width: `${uploading ? pct : 100}%` }} />
           </View>
-          <Text className="mt-2.5 text-[12.5px] text-text">
+          <Text className="mt-2.5 text-footnote text-text">
             {uploading ? phaseText : phase === "preview" ? t("wiz.video.building", { pct: Math.round(previewPct * 100) }) : t("wiz.video.saving")}
           </Text>
           {uploading && snap ? (
-            <Text className="mt-0.5 text-[12px] text-muted" style={{ fontVariant: ["tabular-nums"] }}>
+            <Text className="mt-0.5 text-footnote text-muted" style={{ fontVariant: ["tabular-nums"] }}>
               {t("wiz.video.sentOf", { sent: formatBytes(snap.sent), total: formatBytes(snap.total) })}
               {snap.bytesPerSecond > 0 && update?.phase !== "retrying"
                 ? `  ·  ${t("wiz.video.speedEta", { speed: formatSpeed(snap.bytesPerSecond), eta: formatEta(snap.secondsLeft) ?? "…" })}`
                 : ""}
             </Text>
           ) : null}
-          <Text className="mt-2.5 text-[11.5px] leading-relaxed text-muted">{t("wiz.video.keepOpen")}</Text>
+          <Text className="mt-2.5 text-caption leading-relaxed text-muted">{t("wiz.video.keepOpen")}</Text>
         </View>
       ) : null}
 
@@ -370,8 +370,8 @@ export function UploadSlot({
           <View className="flex-row items-start gap-2.5">
             <TriangleAlert size={18} color={colors.crimson} />
             <View className="min-w-0 flex-1">
-              <Text className="text-[13.5px] font-semibold text-crimson">{t("wiz.video.failed")}</Text>
-              <Text className="mt-1 text-[12.5px] leading-snug text-crimson">{error.message}</Text>
+              <Text className="text-subhead font-semibold text-crimson">{t("wiz.video.failed")}</Text>
+              <Text className="mt-1 text-footnote leading-snug text-crimson">{error.message}</Text>
             </View>
           </View>
           <View className="mt-3 flex-row items-center gap-4">
@@ -381,14 +381,14 @@ export function UploadSlot({
             </Button>
             {error.detail ? (
               <Pressable onPress={() => setShowDetail((v) => !v)} hitSlop={8}>
-                <Text className="text-[12.5px] font-semibold text-crimson">{showDetail ? t("wiz.video.hideDetails") : t("wiz.video.showDetails")}</Text>
+                <Text className="text-footnote font-semibold text-crimson">{showDetail ? t("wiz.video.hideDetails") : t("wiz.video.showDetails")}</Text>
               </Pressable>
             ) : null}
             <Pressable onPress={reset} hitSlop={8}>
-              <Text className="text-[12.5px] font-semibold text-crimson">{t("wiz.video.chooseOther")}</Text>
+              <Text className="text-footnote font-semibold text-crimson">{t("wiz.video.chooseOther")}</Text>
             </Pressable>
           </View>
-          {showDetail && error.detail ? <Text selectable className="mt-2.5 text-[11px] text-crimson">{error.detail}</Text> : null}
+          {showDetail && error.detail ? <Text selectable className="mt-2.5 text-caption text-crimson">{error.detail}</Text> : null}
         </View>
       ) : null}
     </View>

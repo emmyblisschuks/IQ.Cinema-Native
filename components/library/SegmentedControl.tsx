@@ -73,7 +73,7 @@ export function SegmentedControl<T extends string>({
         >
           <Text
             className={clsx(
-              "text-[15px] font-semibold",
+              "text-body font-semibold",
               overlay ? (option.value === value ? "text-white" : "text-white/60") : option.value === value ? "text-text" : "text-muted"
             )}
           >

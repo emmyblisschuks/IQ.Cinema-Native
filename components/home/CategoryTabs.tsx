@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Pressable, View } from "react-native";
+import { Pressable, ScrollView, View } from "react-native";
 import { useRouter } from "expo-router";
 import { ChevronDown } from "lucide-react-native";
 import clsx from "clsx";
@@ -33,35 +33,36 @@ export function CategoryTabs({
     router.setParams({ tab: params.tab, genre: params.genre });
   }
 
-  return (
-    <View className="flex-row items-center gap-5 px-4 pt-4">
-      {staticTabs.map(({ key, labelKey }) => {
-        const active = activeTab === key;
-        return (
-          <Pressable key={key} onPress={() => go({ tab: key === "popular" ? undefined : key, genre: undefined })}>
-            <Text
-              className={clsx(
-                "text-[16px] font-extrabold uppercase tracking-wide",
-                active ? "text-text" : "text-muted"
-              )}
-            >
-              {t(labelKey)}
-            </Text>
-          </Pressable>
-        );
-      })}
+  // Filter chips, same as the web: filled when active, tinted otherwise.
+  const chipBox = (active: boolean) =>
+    clsx("h-9 flex-row items-center gap-1 rounded-full px-4", active ? "bg-text" : "bg-text/10");
+  const chipText = (active: boolean) => clsx("text-subhead font-semibold", active ? "text-bg" : "text-text/80");
 
-      <Pressable onPress={() => setOpen(true)} className="ml-auto flex-row items-center gap-1">
-        <Text
-          className={clsx(
-            "text-[16px] font-extrabold uppercase tracking-wide",
-            isGenreActive ? "text-text" : "text-muted"
-          )}
-        >
-          {t("home.genres")}
-        </Text>
-        <Icon as={ChevronDown} size={17} strokeWidth={3} tone={isGenreActive ? "text" : "muted"} />
-      </Pressable>
+  return (
+    <View>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerClassName="gap-2 px-4 pt-4">
+        {staticTabs.map(({ key, labelKey }) => {
+          const active = activeTab === key;
+          return (
+            <Pressable
+              key={key}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: active }}
+              onPress={() => go({ tab: key === "popular" ? undefined : key, genre: undefined })}
+              className={chipBox(active)}
+            >
+              <Text className={chipText(active)}>{t(labelKey)}</Text>
+            </Pressable>
+          );
+        })}
+
+        <Pressable onPress={() => setOpen(true)} className={chipBox(isGenreActive)}>
+          <Text className={chipText(isGenreActive)}>
+            {isGenreActive && activeGenre ? genreLabel(activeGenre) : t("home.genres")}
+          </Text>
+          <Icon as={ChevronDown} size={15} strokeWidth={2.5} tone={isGenreActive ? "bg" : "text"} />
+        </Pressable>
+      </ScrollView>
 
       <BottomSheet open={open} onClose={() => setOpen(false)} title={t("home.genres")}>
         <View className="pb-1">
@@ -76,7 +77,7 @@ export function CategoryTabs({
             >
               <Text
                 className={clsx(
-                  "text-[15px]",
+                  "text-body",
                   isGenreActive && activeGenre === genre ? "font-semibold text-pink" : "text-text"
                 )}
               >
@@ -84,7 +85,7 @@ export function CategoryTabs({
               </Text>
             </Pressable>
           ))}
-          {!genres.length && <Text className="px-5 py-3 text-sm text-muted">{t("home.noGenres")}</Text>}
+          {!genres.length && <Text className="px-5 py-3 text-callout text-muted">{t("home.noGenres")}</Text>}
         </View>
       </BottomSheet>
     </View>

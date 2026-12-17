@@ -61,7 +61,7 @@ const slugify = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, ""
 function Chip({ label, active, onPress, disabled }: { label: string; active: boolean; onPress: () => void; disabled?: boolean }) {
   return (
     <Pressable onPress={onPress} disabled={disabled} className={clsx("rounded-full border px-3.5 py-2", active ? "border-pink bg-pink" : "border-border bg-surface")} style={{ opacity: disabled && !active ? 0.5 : 1 }}>
-      <Text className={clsx("text-[13px] font-medium", active ? "text-white" : "text-text")}>{label}</Text>
+      <Text className={clsx("text-subhead font-medium", active ? "text-white" : "text-text")}>{label}</Text>
     </Pressable>
   );
 }
@@ -70,7 +70,7 @@ function Banner({ message, tone = "error" }: { message: string | null; tone?: "e
   if (!message) return null;
   return (
     <View className={clsx("rounded-md px-3 py-2.5", tone === "error" ? "bg-crimson-soft" : "bg-surface-raised")}>
-      <Text className={clsx("text-[13px]", tone === "error" ? "text-crimson" : "text-text")}>{message}</Text>
+      <Text className={clsx("text-subhead", tone === "error" ? "text-crimson" : "text-text")}>{message}</Text>
     </View>
   );
 }
@@ -392,7 +392,7 @@ export default function UploadWizard() {
   if (!user) {
     return (
       <SafeAreaView className="flex-1 items-center justify-center gap-4 bg-bg px-8">
-        <Text className="text-center text-[15px] text-muted">{t("profile.guestBody")}</Text>
+        <Text className="text-center text-body text-muted">{t("profile.guestBody")}</Text>
         <Button onPress={() => router.push("/auth/login" as never)}>{t("profile.signIn")}</Button>
       </SafeAreaView>
     );
@@ -410,7 +410,7 @@ export default function UploadWizard() {
         >
           <Icon as={ArrowLeft} size={20} tone="text" />
         </Pressable>
-        <Text numberOfLines={1} className="flex-1 font-display text-2xl font-semibold text-text">{label}</Text>
+        <Text numberOfLines={1} className="flex-1 font-display text-title-2 font-semibold text-text">{label}</Text>
       </View>
       {withSteps ? (
         <View className="mt-4">
@@ -419,7 +419,7 @@ export default function UploadWizard() {
               <View key={k} className="h-1.5 flex-1 rounded-full" style={{ backgroundColor: i <= step ? colors.pink : colors["surface-raised"] }} />
             ))}
           </View>
-          <Text className="mt-2 text-[12.5px] text-muted">
+          <Text className="mt-2 text-footnote text-muted">
             {t("wiz.landing.stepOf", { n: step + 1, total: STEP_KEYS.length, step: t(STEP_KEYS[step]) })}
           </Text>
         </View>
@@ -432,8 +432,8 @@ export default function UploadWizard() {
     return (
       <SafeAreaView edges={["top"]} className="flex-1 items-center justify-center gap-4 bg-bg px-8">
         <CheckCircle2 size={56} color={colors.pink} />
-        <Text className="text-center font-display text-2xl font-semibold text-text">{t("wiz.review.doneTitle")}</Text>
-        <Text className="text-center text-[14px] text-muted">{t("wiz.review.doneBody")}</Text>
+        <Text className="text-center font-display text-title-2 font-semibold text-text">{t("wiz.review.doneTitle")}</Text>
+        <Text className="text-center text-callout text-muted">{t("wiz.review.doneBody")}</Text>
         <View className="mt-2 w-full gap-3">
           <Button onPress={() => router.replace("/creator/dashboard" as never)}>{t("creator.backToDashboard")}</Button>
           <Button variant="secondary" onPress={() => { setTitle(null); setEpisodes([]); setName(""); setSynopsis(""); setCredit(""); setGenre(""); setView("landing"); }}>
@@ -455,17 +455,17 @@ export default function UploadWizard() {
               <View className="flex-row items-center gap-3">
                 <View className="h-11 w-11 items-center justify-center rounded-full bg-pink"><Icon as={Plus} size={22} tone="white" /></View>
                 <View className="min-w-0 flex-1">
-                  <Text className="text-[15.5px] font-semibold text-text">{t("wiz.landing.start")}</Text>
-                  <Text className="mt-0.5 text-[12.5px] leading-snug text-muted">{t("wiz.landing.startHint")}</Text>
+                  <Text className="text-body font-semibold text-text">{t("wiz.landing.start")}</Text>
+                  <Text className="mt-0.5 text-footnote leading-snug text-muted">{t("wiz.landing.startHint")}</Text>
                 </View>
               </View>
             </Pressable>
 
-            <Text className="mb-2 mt-7 text-[14px] font-semibold text-text">{t("wiz.landing.drafts")}</Text>
+            <Text className="mb-2 mt-7 text-callout font-semibold text-text">{t("wiz.landing.drafts")}</Text>
             {drafts === null ? (
               <ActivityIndicator color={colors.muted} />
             ) : drafts.length === 0 ? (
-              <Text className="text-[13px] text-muted">{t("wiz.landing.noDrafts")}</Text>
+              <Text className="text-subhead text-muted">{t("wiz.landing.noDrafts")}</Text>
             ) : (
               <View className="gap-2.5">
                 {drafts.map((d) => {
@@ -474,12 +474,12 @@ export default function UploadWizard() {
                     <View key={d.id} className="flex-row items-center gap-3 rounded-lg border border-border bg-surface p-3">
                       <Pressable onPress={() => openTitle(d.id)} className="min-w-0 flex-1 flex-row items-center gap-3">
                         <View className="h-16 w-12 overflow-hidden rounded-md bg-surface-raised">
-                          {d.poster_url ? <Image source={{ uri: d.poster_url }} style={{ width: 48, height: 64 }} contentFit="cover" /> : <View className="flex-1 items-center justify-center"><Text className="text-[20px]">{kindOf(d.content_type).emoji}</Text></View>}
+                          {d.poster_url ? <Image source={{ uri: d.poster_url }} style={{ width: 48, height: 64 }} contentFit="cover" /> : <View className="flex-1 items-center justify-center"><Text className="text-title-3">{kindOf(d.content_type).emoji}</Text></View>}
                         </View>
                         <View className="min-w-0 flex-1">
-                          <Text numberOfLines={1} className="text-[14.5px] font-semibold text-text">{d.title}</Text>
-                          <Text numberOfLines={1} className="mt-0.5 text-[12px] text-muted">{t(kindOf(d.content_type).nameKey)}</Text>
-                          <Text className="mt-0.5 text-[12px] text-pink">{t("wiz.landing.stepOf", { n: s + 1, total: STEP_KEYS.length, step: t(STEP_KEYS[s]) })}</Text>
+                          <Text numberOfLines={1} className="text-callout font-semibold text-text">{d.title}</Text>
+                          <Text numberOfLines={1} className="mt-0.5 text-footnote text-muted">{t(kindOf(d.content_type).nameKey)}</Text>
+                          <Text className="mt-0.5 text-footnote text-pink">{t("wiz.landing.stepOf", { n: s + 1, total: STEP_KEYS.length, step: t(STEP_KEYS[s]) })}</Text>
                         </View>
                       </Pressable>
                       <Pressable onPress={() => setDeleteDraft(d)} hitSlop={10} accessibilityLabel={t("wiz.landing.deleteDraft")}>
@@ -493,16 +493,16 @@ export default function UploadWizard() {
 
             {others.length > 0 ? (
               <View className="mt-7">
-                <Text className="mb-2 text-[14px] font-semibold text-text">{t("wiz.landing.others")}</Text>
+                <Text className="mb-2 text-callout font-semibold text-text">{t("wiz.landing.others")}</Text>
                 <View className="gap-2">
                   {others.map((o) => (
                     <View key={o.id} className="flex-row items-center gap-3 rounded-lg border border-border bg-surface px-3 py-2.5">
                       <Pressable onPress={() => router.push(`/creator/title/${o.id}` as never)} className="min-w-0 flex-1">
-                        <Text numberOfLines={1} className="text-[13.5px] font-medium text-text">{o.title}</Text>
-                        <Text className="text-[11.5px] text-muted">{t(`creator.status.${o.status}`)}</Text>
+                        <Text numberOfLines={1} className="text-subhead font-medium text-text">{o.title}</Text>
+                        <Text className="text-caption text-muted">{t(`creator.status.${o.status}`)}</Text>
                       </Pressable>
                       <Pressable onPress={() => openTitle(o.id)} hitSlop={8}>
-                        <Text className="text-[12.5px] font-semibold text-pink">{t("wiz.landing.addTo")}</Text>
+                        <Text className="text-footnote font-semibold text-pink">{t("wiz.landing.addTo")}</Text>
                       </Pressable>
                     </View>
                   ))}
@@ -514,7 +514,7 @@ export default function UploadWizard() {
 
         <BottomSheet open={!!deleteDraft} onClose={() => setDeleteDraft(null)} title={t("wiz.landing.deleteDraft")}>
           <View className="px-5 pb-5">
-            <Text className="text-[14px] leading-relaxed text-muted">{t("wiz.landing.deleteBody")}</Text>
+            <Text className="text-callout leading-relaxed text-muted">{t("wiz.landing.deleteBody")}</Text>
             <View className="mt-5 flex-row gap-3">
               <Button variant="secondary" className="flex-1" onPress={() => setDeleteDraft(null)}>{t("common.cancel")}</Button>
               <Button variant="danger" className="flex-1" disabled={deleting} onPress={confirmDeleteDraft}>{deleting ? t("upload.deleting") : t("downloads.delete")}</Button>
@@ -536,15 +536,15 @@ export default function UploadWizard() {
             {/* ── 1 · type ── */}
             {step === S_TYPE && !title ? (
               <View className="mt-6 gap-3">
-                <Text className="font-display text-[19px] font-semibold text-text">{t("wiz.type.heading")}</Text>
-                <Text className="-mt-1 text-[12.5px] text-muted">{t("wiz.type.hint")}</Text>
+                <Text className="font-display text-title-3 font-semibold text-text">{t("wiz.type.heading")}</Text>
+                <Text className="-mt-1 text-footnote text-muted">{t("wiz.type.hint")}</Text>
                 {CONTENT_KINDS.map((k) => (
                   <Pressable key={k.value} onPress={() => setKindValue(k.value)} className={clsx("flex-row items-center gap-3.5 rounded-lg border p-3.5", kindValue === k.value ? "border-pink bg-crimson-soft" : "border-border bg-surface")}>
-                    <Text className="text-[26px]">{k.emoji}</Text>
+                    <Text className="text-title-2">{k.emoji}</Text>
                     <View className="min-w-0 flex-1">
-                      <Text className="text-[15px] font-semibold text-text">{t(k.nameKey)}</Text>
-                      <Text className="mt-0.5 text-[12.5px] text-muted">{t(k.descKey)}</Text>
-                      <Text className="mt-0.5 text-[11.5px] text-muted">{t("wiz.kind.limits", { max: k.maxLabel })}</Text>
+                      <Text className="text-body font-semibold text-text">{t(k.nameKey)}</Text>
+                      <Text className="mt-0.5 text-footnote text-muted">{t(k.descKey)}</Text>
+                      <Text className="mt-0.5 text-caption text-muted">{t("wiz.kind.limits", { max: k.maxLabel })}</Text>
                     </View>
                     <View className={clsx("h-5 w-5 items-center justify-center rounded-full border-2", kindValue === k.value ? "border-pink bg-pink" : "border-border")}>
                       {kindValue === k.value ? <View className="h-2 w-2 rounded-full bg-white" /> : null}
@@ -558,10 +558,10 @@ export default function UploadWizard() {
             {/* ── 2 · details ── */}
             {step === S_DETAILS ? (
               <View className="mt-6 gap-4">
-                <Text className="font-display text-[19px] font-semibold text-text">{t("wiz.details.heading")}</Text>
+                <Text className="font-display text-title-3 font-semibold text-text">{t("wiz.details.heading")}</Text>
                 <View className="flex-row items-center gap-2 self-start rounded-full bg-surface-raised px-3 py-1.5">
-                  <Text className="text-[14px]">{kind.emoji}</Text>
-                  <Text className="text-[12.5px] font-medium text-text">{t("wiz.details.locked", { kind: t(kind.nameKey) })}</Text>
+                  <Text className="text-callout">{kind.emoji}</Text>
+                  <Text className="text-footnote font-medium text-text">{t("wiz.details.locked", { kind: t(kind.nameKey) })}</Text>
                 </View>
                 <Input value={name} onChangeText={setName} placeholder={t("upload.titlePlaceholder")} />
                 {kind.creditLabelKey ? (
@@ -571,7 +571,7 @@ export default function UploadWizard() {
 
                 {!kind.fixedCategory ? (
                   <View>
-                    <Text className="mb-2 text-[13px] font-semibold text-muted">{t("library.category")}</Text>
+                    <Text className="mb-2 text-subhead font-semibold text-muted">{t("library.category")}</Text>
                     <View className="flex-row flex-wrap gap-2">
                       {STORY_CATEGORIES.map((c) => <Chip key={c.value} label={t(c.labelKey)} active={category === c.value} onPress={() => setCategory(c.value)} />)}
                     </View>
@@ -580,7 +580,7 @@ export default function UploadWizard() {
 
                 {genres.length > 0 ? (
                   <View>
-                    <Text className="mb-2 text-[13px] font-semibold text-muted">{t("upload.genre")}</Text>
+                    <Text className="mb-2 text-subhead font-semibold text-muted">{t("upload.genre")}</Text>
                     <View className="flex-row flex-wrap gap-2">
                       {genres.map((g) => <Chip key={g} label={genreLabel(g)} active={genre === g} onPress={() => setGenre(genre === g ? "" : g)} />)}
                     </View>
@@ -588,7 +588,7 @@ export default function UploadWizard() {
                 ) : null}
 
                 <View>
-                  <Text className="mb-2 text-[13px] font-semibold text-muted">{t("upload.rating")}</Text>
+                  <Text className="mb-2 text-subhead font-semibold text-muted">{t("upload.rating")}</Text>
                   <View className="flex-row flex-wrap gap-2">
                     {CONTENT_RATINGS.map((r) => <Chip key={r.value} label={t(`rating.${r.value}`)} active={rating === r.value} onPress={() => setRating(r.value)} />)}
                   </View>
@@ -602,29 +602,29 @@ export default function UploadWizard() {
             {/* ── 3 · poster ── */}
             {step === S_POSTER && title ? (
               <View className="mt-6 gap-4">
-                <Text className="font-display text-[19px] font-semibold text-text">{t("wiz.poster.heading")}</Text>
-                <Text className="-mt-2 text-[12.5px] text-muted">{t("wiz.poster.hint")}</Text>
+                <Text className="font-display text-title-3 font-semibold text-text">{t("wiz.poster.heading")}</Text>
+                <Text className="-mt-2 text-footnote text-muted">{t("wiz.poster.hint")}</Text>
                 <Pressable onPress={pickPoster} disabled={posterBusy} className="self-center overflow-hidden rounded-lg border border-dashed border-border bg-surface" style={{ width: 210, height: 280, opacity: posterBusy ? 0.7 : 1 }}>
                   {title.poster_url ? (
                     <Image source={{ uri: title.poster_url }} style={{ width: 210, height: 280 }} contentFit="cover" />
                   ) : (
                     <View className="flex-1 items-center justify-center gap-2">
                       <Icon as={ImagePlus} size={32} tone="muted" />
-                      <Text className="text-[13px] text-muted">{t("wiz.poster.choose")}</Text>
+                      <Text className="text-subhead text-muted">{t("wiz.poster.choose")}</Text>
                     </View>
                   )}
-                  {posterBusy ? <View className="absolute inset-0 items-center justify-center bg-black/50"><ActivityIndicator color="#fff" /><Text className="mt-2 text-[12px] text-white">{t("wiz.poster.uploading")}</Text></View> : null}
+                  {posterBusy ? <View className="absolute inset-0 items-center justify-center bg-black/50"><ActivityIndicator color="#fff" /><Text className="mt-2 text-footnote text-white">{t("wiz.poster.uploading")}</Text></View> : null}
                 </Pressable>
                 {title.poster_url ? (
                   <Pressable onPress={pickPoster} disabled={posterBusy} className="self-center" hitSlop={8}>
-                    <Text className="text-[13px] font-semibold text-pink">{t("wiz.poster.change")}</Text>
+                    <Text className="text-subhead font-semibold text-pink">{t("wiz.poster.change")}</Text>
                   </Pressable>
                 ) : null}
                 <Banner message={error} />
                 <Button onPress={() => setStep(S_VIDEO)} disabled={posterBusy || !title.poster_url} className="w-full">{t("wiz.next")}</Button>
                 {!title.poster_url ? (
                   <Pressable onPress={skipPoster} className="self-center py-1" hitSlop={8}>
-                    <Text className="text-[13px] font-semibold text-muted">{t("wiz.poster.skip")}</Text>
+                    <Text className="text-subhead font-semibold text-muted">{t("wiz.poster.skip")}</Text>
                   </Pressable>
                 ) : null}
               </View>
@@ -633,8 +633,8 @@ export default function UploadWizard() {
             {/* ── 4 · video(s) ── */}
             {step === S_VIDEO && title ? (
               <View className="mt-6 gap-4">
-                {!addMode ? <Text className="font-display text-[19px] font-semibold text-text">{t(kind.multi ? "wiz.video.headingEpisodes" : "wiz.video.headingPart")}</Text> : null}
-                <Text className="-mt-1 text-[12.5px] text-muted">{t("wiz.video.hint", { max: kind.maxLabel })}</Text>
+                {!addMode ? <Text className="font-display text-title-3 font-semibold text-text">{t(kind.multi ? "wiz.video.headingEpisodes" : "wiz.video.headingPart")}</Text> : null}
+                <Text className="-mt-1 text-footnote text-muted">{t("wiz.video.hint", { max: kind.maxLabel })}</Text>
 
                 {kind.multi ? (
                   <>
@@ -642,8 +642,8 @@ export default function UploadWizard() {
                       <View key={e.id} className="gap-2.5 rounded-lg border border-border bg-surface/50 p-3">
                         <View className="flex-row items-center gap-2">
                           <Icon as={Film} size={15} tone="muted" />
-                          <Text numberOfLines={1} className="flex-1 text-[13.5px] font-semibold text-text">EP {e.episode_number}{e.name ? ` · ${e.name}` : ""}</Text>
-                          <Text className="text-[12px] text-muted">{t(`upload.status.${e.status}`)}</Text>
+                          <Text numberOfLines={1} className="flex-1 text-subhead font-semibold text-text">EP {e.episode_number}{e.name ? ` · ${e.name}` : ""}</Text>
+                          <Text className="text-footnote text-muted">{t(`upload.status.${e.status}`)}</Text>
                           <Pressable onPress={() => setConfirmDeleteEp(e)} disabled={slotBusy} hitSlop={8}><Icon as={Trash2} size={16} tone="muted" /></Pressable>
                         </View>
                         <UploadSlot
@@ -654,7 +654,7 @@ export default function UploadWizard() {
                       </View>
                     ))}
                     <View className="gap-3 rounded-lg border border-pink p-3.5">
-                      <Text className="text-[14px] font-semibold text-text">{promoMode ? t("upload.promoClip") : t("wiz.video.addEpisode")}</Text>
+                      <Text className="text-callout font-semibold text-text">{promoMode ? t("upload.promoClip") : t("wiz.video.addEpisode")}</Text>
                       {!promoMode ? (
                         <View className="flex-row gap-3">
                           <View style={{ width: 110 }}>
@@ -669,7 +669,7 @@ export default function UploadWizard() {
                         onUploaded={(v) => saveEpisode(null, v, { number: parseInt(newNumber, 10) || 1, name: newName.trim() || null, promo: promoMode })}
                       />
                       {!promoMode && !addMode ? (
-                        <Pressable onPress={() => setPromoMode(true)} hitSlop={8} disabled={slotBusy}><Text className="text-[12.5px] font-semibold text-pink">{t("upload.promoClip")}</Text></Pressable>
+                        <Pressable onPress={() => setPromoMode(true)} hitSlop={8} disabled={slotBusy}><Text className="text-footnote font-semibold text-pink">{t("upload.promoClip")}</Text></Pressable>
                       ) : null}
                     </View>
                   </>
@@ -684,7 +684,7 @@ export default function UploadWizard() {
                 <Banner message={error} />
                 {!addMode ? (
                   <>
-                    {slotBusy ? <Text className="text-center text-[12px] text-muted">{t("wiz.video.busy")}</Text> : videos.length === 0 ? <Text className="text-center text-[12px] text-muted">{t("wiz.video.needOne")}</Text> : null}
+                    {slotBusy ? <Text className="text-center text-footnote text-muted">{t("wiz.video.busy")}</Text> : videos.length === 0 ? <Text className="text-center text-footnote text-muted">{t("wiz.video.needOne")}</Text> : null}
                     <Button onPress={() => setStep(S_REVIEW)} disabled={slotBusy || videos.length === 0} className="w-full">{t("wiz.video.next")}</Button>
                   </>
                 ) : (
@@ -696,16 +696,16 @@ export default function UploadWizard() {
             {/* ── 5 · review ── */}
             {step === S_REVIEW && title ? (
               <View className="mt-6 gap-4">
-                <Text className="font-display text-[19px] font-semibold text-text">{t("wiz.review.heading")}</Text>
+                <Text className="font-display text-title-3 font-semibold text-text">{t("wiz.review.heading")}</Text>
                 <View className="flex-row gap-3.5 rounded-lg border border-border bg-surface p-3.5">
                   <View className="h-28 w-[84px] overflow-hidden rounded-md bg-surface-raised">
-                    {title.poster_url ? <Image source={{ uri: title.poster_url }} style={{ width: 84, height: 112 }} contentFit="cover" /> : <View className="flex-1 items-center justify-center"><Text className="text-[28px]">{kind.emoji}</Text></View>}
+                    {title.poster_url ? <Image source={{ uri: title.poster_url }} style={{ width: 84, height: 112 }} contentFit="cover" /> : <View className="flex-1 items-center justify-center"><Text className="text-title-1">{kind.emoji}</Text></View>}
                   </View>
                   <View className="min-w-0 flex-1">
-                    <Text numberOfLines={2} className="text-[16px] font-semibold text-text">{title.title}</Text>
-                    <Text className="mt-0.5 text-[12.5px] text-muted">{t(kind.nameKey)}{title.credit_name ? ` · ${title.credit_name}` : ""}</Text>
-                    <Text className="mt-0.5 text-[12.5px] text-muted">{[title.genre ? genreLabel(title.genre) : null, title.content_rating].filter(Boolean).join(" · ")}</Text>
-                    {title.synopsis ? <Text numberOfLines={3} className="mt-1.5 text-[12.5px] leading-snug text-muted">{title.synopsis}</Text> : null}
+                    <Text numberOfLines={2} className="text-headline font-semibold text-text">{title.title}</Text>
+                    <Text className="mt-0.5 text-footnote text-muted">{t(kind.nameKey)}{title.credit_name ? ` · ${title.credit_name}` : ""}</Text>
+                    <Text className="mt-0.5 text-footnote text-muted">{[title.genre ? genreLabel(title.genre) : null, title.content_rating].filter(Boolean).join(" · ")}</Text>
+                    {title.synopsis ? <Text numberOfLines={3} className="mt-1.5 text-footnote leading-snug text-muted">{title.synopsis}</Text> : null}
                   </View>
                 </View>
 
@@ -717,13 +717,13 @@ export default function UploadWizard() {
                   ].map((c) => (
                     <View key={c.label} className="flex-row items-center gap-2.5">
                       <CheckCircle2 size={18} color={c.ok ? colors.pink : colors.muted} />
-                      <Text className="flex-1 text-[13.5px] text-text">{c.label}</Text>
-                      <Text className="text-[12.5px] text-muted">{c.extra}</Text>
+                      <Text className="flex-1 text-subhead text-text">{c.label}</Text>
+                      <Text className="text-footnote text-muted">{c.extra}</Text>
                     </View>
                   ))}
                 </View>
                 {!title.poster_url ? <Banner tone="info" message={t("wiz.review.noPoster")} /> : null}
-                <Text className="text-[12.5px] leading-relaxed text-muted">{t("wiz.review.explain")}</Text>
+                <Text className="text-footnote leading-relaxed text-muted">{t("wiz.review.explain")}</Text>
 
                 <Banner message={error} />
                 <Button onPress={submitForReview} disabled={submitting || videos.length === 0} className="w-full">{submitting ? t("wiz.review.submitting") : t("wiz.review.submit")}</Button>
@@ -736,7 +736,7 @@ export default function UploadWizard() {
 
       <BottomSheet open={!!confirmDeleteEp} onClose={() => setConfirmDeleteEp(null)} title={t("upload.deleteUnit.episode")}>
         <View className="px-5 pb-5">
-          <Text className="text-[14px] leading-relaxed text-muted">{t("upload.deleteConfirm.episode")}</Text>
+          <Text className="text-callout leading-relaxed text-muted">{t("upload.deleteConfirm.episode")}</Text>
           <View className="mt-5 flex-row gap-3">
             <Button variant="secondary" className="flex-1" onPress={() => setConfirmDeleteEp(null)}>{t("common.cancel")}</Button>
             <Button variant="danger" className="flex-1" disabled={deletingEp} onPress={() => confirmDeleteEp && removeEpisode(confirmDeleteEp)}>{deletingEp ? t("upload.deleting") : t("upload.confirm")}</Button>

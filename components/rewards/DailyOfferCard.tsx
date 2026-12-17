@@ -15,10 +15,10 @@ export function DailyOfferCard({ offer }: { offer: DailyOffer }) {
           <Image source={{ uri: offer.poster_url }} accessibilityLabel="" style={{ position:"absolute",left:0,right:0,top:0,bottom:0 }} contentFit="cover" />
         )}
         <View className="absolute left-0 top-0 rounded-br-md bg-crimson px-1.5 py-0.5">
-          <Text className="text-[10px] font-bold text-white">{t("rewards.off", { n: offer.discount_percent })}</Text>
+          <Text className="text-micro font-bold text-white">{t("rewards.off", { n: offer.discount_percent })}</Text>
         </View>
       </View>
-      <Text numberOfLines={2} className="mt-1.5 text-[12.5px] font-medium leading-tight text-text">{offer.title}</Text>
+      <Text numberOfLines={2} className="mt-1.5 text-footnote font-medium leading-tight text-text">{offer.title}</Text>
     </Pressable>
   );
 }

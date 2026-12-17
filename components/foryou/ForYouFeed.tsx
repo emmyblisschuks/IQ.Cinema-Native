@@ -5,6 +5,7 @@
 // action rail, comments, episode tray and title details — same data
 // (get_for_you_feed_v2) and behaviour as the web feed.
 
+import { BRAND } from "@/lib/theme";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, View, type LayoutChangeEvent } from "react-native";
 import { Image } from "expo-image";
@@ -458,7 +459,7 @@ export function ForYouFeed() {
                 {tab === "trending" && item.feed_rank ? (
                   <View className="flex-row items-center gap-1 self-start rounded-full bg-pink px-2.5 py-1">
                     <Flame size={12} color="#fff" fill="#fff" />
-                    <Text className="text-[11px] font-bold text-white">
+                    <Text className="text-caption font-bold text-white">
                       #{item.feed_rank} Trending
                       {(item.recent_views ?? 0) > 0 ? (
                         <Text className="font-medium text-white/85"> · {formatCount(item.recent_views ?? 0)} this week</Text>
@@ -467,14 +468,14 @@ export function ForYouFeed() {
                   </View>
                 ) : item.is_new ? (
                   <View className="self-start rounded-[4px] bg-pink px-2 py-[3px]">
-                    <Text className="text-[10px] font-extrabold uppercase text-white" style={{ letterSpacing: 1 }}>
+                    <Text className="text-micro font-extrabold uppercase text-white" style={{ letterSpacing: 1 }}>
                       {t("foryou.badgeNew")}
                     </Text>
                   </View>
                 ) : null}
 
                 <Pressable onPress={() => setShowDetails(true)} className="flex-row items-center gap-1 self-start" style={{ maxWidth: "78%" }}>
-                  <Text numberOfLines={1} className="shrink font-display text-[17px] font-semibold text-white">
+                  <Text numberOfLines={1} className="shrink font-display text-headline font-semibold text-white">
                     {item.title}
                   </Text>
                   <ChevronRight size={16} color="rgba(255,255,255,0.8)" />
@@ -483,15 +484,15 @@ export function ForYouFeed() {
                 <View className="flex-row flex-wrap items-center gap-1.5">
                   {(item.tags ?? []).slice(0, 2).map((tag) => (
                     <View key={tag} className="rounded-full px-2.5 py-1" style={{ backgroundColor: "rgba(0,0,0,0.45)" }}>
-                      <Text className="text-[11px] font-medium text-white/90">{genre(tag)}</Text>
+                      <Text className="text-caption font-medium text-white/90">{genre(tag)}</Text>
                     </View>
                   ))}
-                  {epLabel ? <Text className="text-[12px] font-semibold text-white/80">{epLabel}</Text> : null}
+                  {epLabel ? <Text className="text-footnote font-semibold text-white/80">{epLabel}</Text> : null}
                 </View>
 
                 {item.synopsis ? (
                   <Pressable onPress={() => setShowDetails(true)} style={{ maxWidth: "78%" }}>
-                    <Text numberOfLines={2} className="text-[13px] leading-snug text-white/80">
+                    <Text numberOfLines={2} className="text-subhead leading-snug text-white/80">
                       {item.synopsis} <Text className="font-semibold text-white">{t("foryou.more")}</Text>
                     </Text>
                   </Pressable>
@@ -502,13 +503,13 @@ export function ForYouFeed() {
               item.total_episodes > 1 ? (
                 <Pressable onPress={() => openFullMovie(item)} className="h-11 w-full overflow-hidden rounded-md active:opacity-90">
                   <LinearGradient
-                    colors={["#ff2a69", "#962d28"]}
+                    colors={[BRAND.accent, BRAND.accentDeep]}
                     start={{ x: 0, y: 0 }}
                     end={{ x: 1, y: 0 }}
                     style={{ flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8 }}
                   >
                     <Play size={16} color="#fff" fill="#fff" />
-                    <Text className="text-[15px] font-semibold text-white">{t("foryou.watchFullMovie")}</Text>
+                    <Text className="text-body font-semibold text-white">{t("foryou.watchFullMovie")}</Text>
                   </LinearGradient>
                 </Pressable>
               ) : null
@@ -569,10 +570,10 @@ export function ForYouFeed() {
 
       {!items.length ? (
         <View style={{ position: "absolute", left: 0, right: 0, top: 0, bottom: 0, alignItems: "center", justifyContent: "center", paddingHorizontal: 32 }}>
-          <Text className="text-center text-[14px] text-muted">{feedError ? t("foryou.searchUnavailable") : t(EMPTY_COPY_KEY[tab])}</Text>
+          <Text className="text-center text-callout text-muted">{feedError ? t("foryou.searchUnavailable") : t(EMPTY_COPY_KEY[tab])}</Text>
           {feedError ? (
             <Pressable onPress={() => setReloadKey((k) => k + 1)} className="mt-4 rounded-md bg-pink px-5 py-2.5">
-              <Text className="text-[14px] font-semibold text-white">{t("common.retry")}</Text>
+              <Text className="text-callout font-semibold text-white">{t("common.retry")}</Text>
             </Pressable>
           ) : null}
         </View>

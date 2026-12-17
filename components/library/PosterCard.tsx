@@ -45,7 +45,7 @@ export function PosterCard({
     >
       {({ pressed }) => (
         <View>
-          <View className="relative overflow-hidden rounded-lg bg-surface-raised" style={{ aspectRatio: 3 / 4 }}>
+          <View className="relative overflow-hidden rounded-lg bg-surface-raised" style={{ aspectRatio: 2 / 3 }}>
             {item.poster_url ? (
               <Image
                 source={{ uri: item.poster_url }}
@@ -62,13 +62,13 @@ export function PosterCard({
               />
             ) : (
               <View className="h-full items-center justify-center">
-                <Text className="text-xs text-muted">{t("common.poster.none")}</Text>
+                <Text className="text-footnote text-muted">{t("common.poster.none")}</Text>
               </View>
             )}
 
             {item.is_exclusive ? (
               <View className="absolute left-1.5 top-1.5 rounded-sm bg-crimson px-1.5 py-0.5">
-                <Text className="text-[10px] font-semibold text-white">{t("home.exclusive")}</Text>
+                <Text className="text-micro font-semibold text-white">{t("home.exclusive")}</Text>
               </View>
             ) : null}
 
@@ -76,14 +76,14 @@ export function PosterCard({
               <CornerBadge style={{ right: 0, top: 0, borderBottomLeftRadius: 16 }}>
                 <View className="flex-row items-center gap-1 px-2 py-1">
                   <Icon as={Sparkles} size={12} tone="white" fillTone="white" />
-                  <Text className="text-[12px] font-bold leading-none text-white">{t("library.newEp")}</Text>
+                  <Text className="text-footnote font-bold leading-none text-white">{t("library.newEp")}</Text>
                 </View>
               </CornerBadge>
             ) : null}
 
             {label ? (
               <View className="absolute bottom-1.5 left-1.5 rounded-md bg-black/55 px-1.5 py-0.5" style={{ maxWidth: "78%" }}>
-                <Text numberOfLines={1} className="text-[11px] font-medium text-white">
+                <Text numberOfLines={1} className="text-caption font-medium text-white">
                   {genre(label)}
                 </Text>
               </View>
@@ -101,10 +101,10 @@ export function PosterCard({
             ) : null}
           </View>
 
-          <Text numberOfLines={1} className="mt-2 text-[14px] font-semibold text-text">
+          <Text numberOfLines={1} className="mt-2 text-callout font-semibold text-text">
             {item.title.trim()}
           </Text>
-          <Text className="mt-0.5 text-[12.5px] text-muted">{upcoming ? t("title.comingSoon") : progressLabel(item)}</Text>
+          <Text className="mt-0.5 text-footnote text-muted">{upcoming ? t("title.comingSoon") : progressLabel(item)}</Text>
         </View>
       )}
     </Pressable>

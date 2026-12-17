@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/theme";
 import type { ReactNode } from "react";
 import { Pressable, View } from "react-native";
 import { Bookmark, MessageCircle, Layers } from "lucide-react-native";
@@ -43,7 +44,7 @@ function RailButton({
         {icon}
       </View>
       <Text
-        className="text-[12px] font-semibold leading-none text-white"
+        className="text-footnote font-semibold leading-none text-white"
         style={{ textShadowColor: "rgba(0,0,0,0.6)", textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 3 }}
       >
         {showLabel ? label : formatCount(count ?? 0)}
@@ -85,7 +86,7 @@ export function ActionRail({
       style={{ bottom: bottom ?? insets.bottom + 96 }}
     >
       <RailButton
-        icon={<Bookmark size={32} color={saved ? "rgb(196,146,74)" : "#fff"} fill={saved ? "rgb(196,146,74)" : "none"} />}
+        icon={<Bookmark size={32} color={saved ? BRAND.gold : "#fff"} fill={saved ? BRAND.gold : "none"} />}
         count={saveCount}
         active={saved}
         label={saved ? t("watch.removeFromList") : t("watch.saveToList")}

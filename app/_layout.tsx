@@ -11,19 +11,15 @@ import { vars } from "nativewind";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import {
-  Manrope_400Regular,
-  Manrope_500Medium,
-  Manrope_600SemiBold,
-  Manrope_700Bold,
-  Manrope_800ExtraBold,
-} from "@expo-google-fonts/manrope";
-import {
-  Fraunces_500Medium,
-  Fraunces_600SemiBold,
-  Fraunces_700Bold,
-  Fraunces_600SemiBold_Italic,
+  Geist_400Regular,
+  Geist_400Regular_Italic,
+  Geist_500Medium,
+  Geist_600SemiBold,
+  Geist_600SemiBold_Italic,
+  Geist_700Bold,
+  Geist_800ExtraBold,
   useFonts,
-} from "@expo-google-fonts/fraunces";
+} from "@expo-google-fonts/geist";
 import { AuthProvider } from "@/hooks/useAuth";
 import { UserSettingsProvider, useUserSettings } from "@/hooks/useUserSettings";
 import { I18nProvider } from "@/hooks/useI18n";
@@ -45,15 +41,13 @@ function I18nBridge({ children }: { children: React.ReactNode }) {
 function Shell() {
   const { tokens, isDark, colors, ready } = useTheme();
   const [fontsLoaded] = useFonts({
-    Manrope_400Regular,
-    Manrope_500Medium,
-    Manrope_600SemiBold,
-    Manrope_700Bold,
-    Manrope_800ExtraBold,
-    Fraunces_500Medium,
-    Fraunces_600SemiBold,
-    Fraunces_700Bold,
-    Fraunces_600SemiBold_Italic,
+    Geist_400Regular,
+    Geist_400Regular_Italic,
+    Geist_500Medium,
+    Geist_600SemiBold,
+    Geist_600SemiBold_Italic,
+    Geist_700Bold,
+    Geist_800ExtraBold,
   });
 
   useEffect(() => {

@@ -23,8 +23,8 @@ function ProgressRow({ label, value, target }: { label: string; value: number; t
   return (
     <View>
       <View className="flex-row items-center justify-between">
-        <Text className="text-[12px] text-muted">{label}</Text>
-        <Text className="text-[12px] text-text">{value.toLocaleString()} / {target.toLocaleString()}</Text>
+        <Text className="text-footnote text-muted">{label}</Text>
+        <Text className="text-footnote text-text">{value.toLocaleString()} / {target.toLocaleString()}</Text>
       </View>
       <View className="mt-1 h-1.5 overflow-hidden rounded-full bg-surface-raised">
         <View className="h-full rounded-full bg-pink" style={{ width: `${pct}%` }} />
@@ -72,7 +72,7 @@ export default function CreatorDashboardPage() {
       <ScrollView contentContainerClassName="px-4 pt-5 pb-10" showsVerticalScrollIndicator={false}>
         <FadeIn>
           <View className="flex-row items-center justify-between">
-            <Text className="font-display text-2xl font-semibold text-text">{t("creator.dashboard")}</Text>
+            <Text className="font-display text-title-2 font-semibold text-text">{t("creator.dashboard")}</Text>
             <Button size="sm" onPress={() => router.push("/creator/upload" as never)}><Icon as={Plus} size={15} tone="white" /> {t("creator.upload")}</Button>
           </View>
 
@@ -81,8 +81,8 @@ export default function CreatorDashboardPage() {
               { label: t("creator.inEscrow"), val: `₦${(wallet?.escrow_balance_naira??0).toLocaleString()}` }
             ].map((col) => (
               <View key={col.label} className="flex-1 rounded-md border border-border bg-surface p-3.5">
-                <Text className="text-[11px] text-muted">{col.label}</Text>
-                <Text className="mt-1 text-[19px] font-semibold text-text">{col.val}</Text>
+                <Text className="text-caption text-muted">{col.label}</Text>
+                <Text className="mt-1 text-title-3 font-semibold text-text">{col.val}</Text>
               </View>
             ))}
           </View>
@@ -91,8 +91,8 @@ export default function CreatorDashboardPage() {
             <Button variant="primary" className="mt-3 w-full" onPress={() => router.push("/creator/withdraw" as never)}>{t("creator.requestWithdrawal")}</Button>
           ) : (
             <View className="mt-5 rounded-md border border-border bg-surface p-4">
-              <Text className="text-[14px] font-semibold text-text">{t("creator.partnerProgress")}</Text>
-              <Text className="mt-1 text-[12px] text-muted">{t("creator.partnerHint")}</Text>
+              <Text className="text-callout font-semibold text-text">{t("creator.partnerProgress")}</Text>
+              <Text className="mt-1 text-footnote text-muted">{t("creator.partnerHint")}</Text>
               {eligibility ? (
                 <View className="mt-3 gap-2.5">
                   <ProgressRow label={t("creator.uniqueViews")} value={eligibility.unique_views} target={eligibility.unique_views_required} />
@@ -105,18 +105,18 @@ export default function CreatorDashboardPage() {
             </View>
           )}
 
-          <Text className="font-display mt-7 mb-2.5 text-[17px] font-semibold text-text">{t("creator.yourTitles")}</Text>
+          <Text className="font-display mt-7 mb-2.5 text-headline font-semibold text-text">{t("creator.yourTitles")}</Text>
           <View className="overflow-hidden rounded-md border border-border bg-surface">
             {titles.map((row, i) => (
               <Pressable key={row.id} onPress={() => router.push(`/creator/title/${row.id}` as never)} className={`flex-row items-center justify-between px-4 py-3 active:bg-surface-raised ${i>0?"border-t border-border":""}`}>
                 <View>
-                  <Text className="text-[14px] font-medium text-text">{row.title}</Text>
-                  <Text className="mt-0.5 text-[12px] text-muted">{STATUS_KEYS[row.status]?t(STATUS_KEYS[row.status]):row.status}{row.genre?` · ${row.genre}`:""}</Text>
+                  <Text className="text-callout font-medium text-text">{row.title}</Text>
+                  <Text className="mt-0.5 text-footnote text-muted">{STATUS_KEYS[row.status]?t(STATUS_KEYS[row.status]):row.status}{row.genre?` · ${row.genre}`:""}</Text>
                 </View>
                 <View className="flex-row items-center gap-3">
                   <View className="flex-row items-center gap-1">
                     <Icon as={Zap} size={11} tone="gold" fillTone="gold" />
-                    <Text className="text-[12px] text-muted">{row.total_unique_views}</Text>
+                    <Text className="text-footnote text-muted">{row.total_unique_views}</Text>
                   </View>
                   {/* Add an episode without leaving the app */}
                   <Pressable
@@ -130,7 +130,7 @@ export default function CreatorDashboardPage() {
                 </View>
               </Pressable>
             ))}
-            {!titles.length && <View className="px-4 py-6"><Text className="text-center text-sm text-muted">{t("creator.noTitles")}</Text></View>}
+            {!titles.length && <View className="px-4 py-6"><Text className="text-center text-callout text-muted">{t("creator.noTitles")}</Text></View>}
           </View>
         </FadeIn>
       </ScrollView>

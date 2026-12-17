@@ -84,15 +84,15 @@ export default function SignupPage() {
   if (awaitingConfirmation) {
     return (
       <AuthScreen>
-        <Text className="font-display text-3xl font-semibold text-text">{t("auth.checkYourEmail")}</Text>
-        <Text className="mt-1.5 text-sm text-muted">
+        <Text className="font-display text-title-1 font-semibold text-text">{t("auth.checkYourEmail")}</Text>
+        <Text className="mt-1.5 text-callout text-muted">
           {t("auth.confirmationSent", { email })}
         </Text>
         <View className="mt-7 gap-3">
           <Button variant="secondary" className="w-full" size="lg" disabled={resending || resent} onPress={handleResend}>
             {resent ? t("auth.sent") : resending ? t("auth.resending") : t("auth.resendEmail")}
           </Button>
-          <Text className="text-center text-sm text-muted">
+          <Text className="text-center text-callout text-muted">
             <TextLink href="/auth/login" className="font-medium text-text underline">
               {t("auth.backToSignIn")}
             </TextLink>
@@ -104,8 +104,8 @@ export default function SignupPage() {
 
   return (
     <AuthScreen>
-      <Text className="font-display text-3xl font-semibold text-text">{t("auth.createYourAccount")}</Text>
-      <Text className="mt-1.5 text-sm text-muted">{t("auth.joinTagline")}</Text>
+      <Text className="font-display text-title-1 font-semibold text-text">{t("auth.createYourAccount")}</Text>
+      <Text className="mt-1.5 text-callout text-muted">{t("auth.joinTagline")}</Text>
 
       <View className="mt-7 gap-3">
         <Input
@@ -131,13 +131,13 @@ export default function SignupPage() {
           onChangeText={setPassword}
           onSubmitEditing={handleSubmit}
         />
-        {error ? <Text className="text-[13px] text-crimson">{error}</Text> : null}
+        {error ? <Text className="text-subhead text-crimson">{error}</Text> : null}
         <Button className="w-full" size="lg" disabled={loading} onPress={handleSubmit}>
           {loading ? t("auth.creatingAccount") : t("auth.createAccount")}
         </Button>
       </View>
 
-      <Text className="mt-5 text-center text-sm text-muted">
+      <Text className="mt-5 text-center text-callout text-muted">
         {t("auth.alreadyHaveAccount")}{" "}
         <TextLink href="/auth/login" className="font-medium text-text underline">
           {t("auth.signIn")}

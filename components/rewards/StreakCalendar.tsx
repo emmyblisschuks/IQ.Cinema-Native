@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/theme";
 import { View } from "react-native";
 import { Check, Zap } from "lucide-react-native";
 import clsx from "clsx";
@@ -25,10 +26,10 @@ export function StreakCalendar({ schedule, todayIndex, checkedInToday }: {
               isToday && !checkedInToday ? "bg-pink" : isPast ? "bg-crimson-soft" : "bg-surface-raised"
             )}
             style={isToday && !checkedInToday
-              ? { shadowColor: "rgb(255,42,105)", shadowOpacity: 0.5, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 4 }
+              ? { shadowColor: BRAND.accent, shadowOpacity: 0.5, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 4 }
               : null}
           >
-            <Text className={clsx("text-[9px] font-medium", isToday && !checkedInToday ? "text-white/90" : isPast ? "text-crimson" : "text-muted")}>
+            <Text className={clsx("text-micro font-medium", isToday && !checkedInToday ? "text-white/90" : isPast ? "text-crimson" : "text-muted")}>
               {t("rewards.dayN", { n: d.day_index })}
             </Text>
             <View className={clsx("h-5 w-5 items-center justify-center rounded-full",
@@ -37,7 +38,7 @@ export function StreakCalendar({ schedule, todayIndex, checkedInToday }: {
                 ? <Icon as={Check} size={11} tone="white" />
                 : <Icon as={Zap} size={10} tone={isToday && !checkedInToday ? "white" : "gold"} fillTone={isToday && !checkedInToday ? "white" : "gold"} />}
             </View>
-            <Text className={clsx("text-[9.5px] font-semibold", isToday && !checkedInToday ? "text-white" : isPast ? "text-crimson" : "text-muted")}>
+            <Text className={clsx("text-micro font-semibold", isToday && !checkedInToday ? "text-white" : isPast ? "text-crimson" : "text-muted")}>
               +{d.coins}
             </Text>
           </View>

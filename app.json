@@ -11,7 +11,7 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#0b0c10"
+      "backgroundColor": "#09090b"
     },
     "ios": {
       "supportsTablet": false,
@@ -26,7 +26,7 @@
       "package": "com.iqcinema.app",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#0b0c10"
+        "backgroundColor": "#09090b"
       },
       "permissions": [
         "android.permission.RECORD_AUDIO",

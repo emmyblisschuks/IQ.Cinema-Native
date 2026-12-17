@@ -25,7 +25,7 @@ function ToggleRow({ label, value, onChange }: { label: string; value: boolean; 
   const { colors } = useTheme();
   return (
     <View className="flex-row items-center justify-between rounded-md border border-border bg-surface px-4 py-3">
-      <Text className="flex-1 pr-3 text-[14px] text-text">{label}</Text>
+      <Text className="flex-1 pr-3 text-callout text-text">{label}</Text>
       <Switch value={value} onValueChange={onChange} trackColor={{ false: colors.border, true: colors.pink }} thumbColor="#fff" />
     </View>
   );
@@ -68,31 +68,31 @@ export default function SettingsPage() {
         <FadeIn>
           <View className="flex-row items-center gap-3">
             <Pressable onPress={() => router.push("/profile" as never)} hitSlop={10}><Icon as={ArrowLeft} size={20} tone="text" /></Pressable>
-            <Text className="font-display text-2xl font-semibold text-text">{t("settings.title")}</Text>
+            <Text className="font-display text-title-2 font-semibold text-text">{t("settings.title")}</Text>
           </View>
 
-          {error ? <View className="mt-3 rounded-md bg-crimson-soft px-3 py-2"><Text className="text-[13px] text-crimson">{t("settings.saveError")}</Text></View> : null}
+          {error ? <View className="mt-3 rounded-md bg-crimson-soft px-3 py-2"><Text className="text-subhead text-crimson">{t("settings.saveError")}</Text></View> : null}
 
           {!loaded || !flagsLoaded ? (
             <View className="mt-5 gap-2"><Skeleton className="h-12 w-full" /><Skeleton className="h-12 w-full" /><Skeleton className="h-12 w-full" /></View>
           ) : (
             <>
               {isOn("settings_appearance") && <View className="mt-6">
-                <Text className="font-display mb-2 text-[14px] font-semibold text-text">{t("settings.appearance")}</Text>
+                <Text className="font-display mb-2 text-callout font-semibold text-text">{t("settings.appearance")}</Text>
                 <View className="flex-row items-center justify-between rounded-md border border-border bg-surface px-4 py-3">
-                  <Text className="text-[14px] text-text">{t("settings.appearance")}</Text>
+                  <Text className="text-callout text-text">{t("settings.appearance")}</Text>
                   <ThemeToggle />
                 </View>
               </View>}
 
               {isOn("settings_language") && languages.length > 0 && (
                 <View className="mt-6">
-                  <Text className="font-display mb-2 text-[14px] font-semibold text-text">{t("settings.language")}</Text>
+                  <Text className="font-display mb-2 text-callout font-semibold text-text">{t("settings.language")}</Text>
                   <View className="overflow-hidden rounded-md border border-border bg-surface">
                     {languages.map((l, i) => (
                       <Pressable key={l.code} onPress={() => update({ language: l.code })}
                         className={`flex-row items-center justify-between px-4 py-3 ${i>0?"border-t border-border":""} active:bg-surface-raised`}>
-                        <Text className="text-[14px] text-text">{l.native_label}</Text>
+                        <Text className="text-callout text-text">{l.native_label}</Text>
                         {settings.language === l.code && <Text className="text-pink">✓</Text>}
                       </Pressable>
                     ))}
@@ -101,31 +101,31 @@ export default function SettingsPage() {
               )}
 
               {isOn("settings_playback") && <View className="mt-6">
-                <Text className="font-display mb-2 text-[14px] font-semibold text-text">{t("settings.playback")}</Text>
+                <Text className="font-display mb-2 text-callout font-semibold text-text">{t("settings.playback")}</Text>
                 <ToggleRow label={t("settings.autoplay")} value={settings.autoplay_next} onChange={(v) => update({ autoplay_next: v })} />
               </View>}
 
               {isOn("settings_notifications") && <View className="mt-6 gap-2">
-                <Text className="font-display mb-0 text-[14px] font-semibold text-text">{t("settings.notifications")}</Text>
+                <Text className="font-display mb-0 text-callout font-semibold text-text">{t("settings.notifications")}</Text>
                 <View className="rounded-md border border-border bg-surface px-4 py-3">
                   <View className="flex-row items-center justify-between">
-                    <Text className="text-[14px] text-text">{t("settings.push")}</Text>
+                    <Text className="text-callout text-text">{t("settings.push")}</Text>
                     {pushOn ? (
-                      <Text className="text-[12.5px] font-semibold text-pink">{t("settings.pushOn")}</Text>
+                      <Text className="text-footnote font-semibold text-pink">{t("settings.pushOn")}</Text>
                     ) : pushState === "default" ? (
                       <Pressable onPress={turnOnPush} disabled={pushBusy} style={{ opacity: pushBusy ? 0.6 : 1 }}>
-                        <Text className="text-[12.5px] font-semibold text-pink">{t("settings.pushTurnOn")}</Text>
+                        <Text className="text-footnote font-semibold text-pink">{t("settings.pushTurnOn")}</Text>
                       </Pressable>
                     ) : (
-                      <Text className="text-[12.5px] text-muted">{t("settings.pushOff")}</Text>
+                      <Text className="text-footnote text-muted">{t("settings.pushOff")}</Text>
                     )}
                   </View>
                   {pushState === "denied" ? (
                     <Pressable onPress={() => Linking.openSettings().catch(() => {})}>
-                      <Text className="mt-1.5 text-[12px] text-muted">{t("settings.pushBlocked")}</Text>
+                      <Text className="mt-1.5 text-footnote text-muted">{t("settings.pushBlocked")}</Text>
                     </Pressable>
                   ) : null}
-                  {pushState === "unsupported" ? <Text className="mt-1.5 text-[12px] text-muted">{t("settings.pushUnsupported")}</Text> : null}
+                  {pushState === "unsupported" ? <Text className="mt-1.5 text-footnote text-muted">{t("settings.pushUnsupported")}</Text> : null}
                 </View>
                 <ToggleRow label={t("settings.newEpisodes")} value={settings.notify_new_episodes} onChange={(v) => update({ notify_new_episodes: v })} />
                 <ToggleRow label={t("settings.rewards")} value={settings.notify_rewards} onChange={(v) => update({ notify_rewards: v })} />
@@ -133,10 +133,10 @@ export default function SettingsPage() {
               </View>}
 
               {isOn("settings_whatsapp") && <View className="mt-6">
-                <Text className="font-display mb-2 text-[14px] font-semibold text-text">{t("settings.whatsapp")}</Text>
+                <Text className="font-display mb-2 text-callout font-semibold text-text">{t("settings.whatsapp")}</Text>
                 <Pressable onPress={() => setWaOpen(true)} className="flex-row items-center justify-between rounded-md border border-border bg-surface px-4 py-3 active:bg-surface-raised">
-                  <Text className="text-[14px] text-text">{settings.whatsapp_number ?? t("settings.notLinked")}</Text>
-                  <Text className="text-[12.5px] font-semibold text-pink">{settings.whatsapp_number ? t("settings.change") : t("settings.link")}</Text>
+                  <Text className="text-callout text-text">{settings.whatsapp_number ?? t("settings.notLinked")}</Text>
+                  <Text className="text-footnote font-semibold text-pink">{settings.whatsapp_number ? t("settings.change") : t("settings.link")}</Text>
                 </Pressable>
               </View>}
             </>

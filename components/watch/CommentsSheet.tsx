@@ -106,7 +106,7 @@ export function CommentsSheet({
             maxLength={500}
             placeholder={user ? t("watch.addComment") : t("watch.signInToComment")}
             editable={!!user}
-            className="h-10 flex-1 rounded-full border border-border bg-surface-raised px-4 text-[14px] text-text"
+            className="h-10 flex-1 rounded-full border border-border bg-surface-raised px-4 text-callout text-text"
             style={{ opacity: user ? 1 : 0.6 }}
           />
           <Pressable
@@ -126,7 +126,7 @@ export function CommentsSheet({
         {comments === null ? [1, 2, 3].map((i) => <Skeleton key={i} className="h-12 w-full" />) : null}
 
         {comments !== null && comments.length === 0 ? (
-          <Text className="py-8 text-center text-sm text-muted">{t("watch.noComments")}</Text>
+          <Text className="py-8 text-center text-callout text-muted">{t("watch.noComments")}</Text>
         ) : null}
 
         {comments?.map((c) => (
@@ -137,11 +137,11 @@ export function CommentsSheet({
               ) : null}
             </View>
             <View className="min-w-0 flex-1">
-              <Text className="text-[13px] font-semibold text-text">
+              <Text className="text-subhead font-semibold text-text">
                 {c.profiles?.display_name || c.profiles?.username || t("watch.viewer")}
                 <Text className="ml-2 font-normal text-muted">{`  ${timeAgo(c.created_at)}`}</Text>
               </Text>
-              <Text className="mt-0.5 text-[14px] text-text/90">{c.body}</Text>
+              <Text className="mt-0.5 text-callout text-text/90">{c.body}</Text>
             </View>
           </View>
         ))}

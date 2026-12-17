@@ -117,14 +117,14 @@ function ResultRow({ item, tokens, onPick }: { item: SearchPromo; tokens: string
         {art ? <Image source={{ uri: art }} style={{ width: 60, height: 84 }} contentFit="cover" /> : null}
       </View>
       <View className="min-w-0 flex-1">
-        <Text numberOfLines={1} className="text-[15px] font-semibold text-text">
+        <Text numberOfLines={1} className="text-body font-semibold text-text">
           <Highlight text={item.title} tokens={tokens} />
         </Text>
-        <Text numberOfLines={1} className="mt-0.5 text-[12px] text-muted">
+        <Text numberOfLines={1} className="mt-0.5 text-footnote text-muted">
           {[item.tags?.[0] ? genre(item.tags[0]) : null, item.total_episodes > 0 ? formatEpisodeCount(item.total_episodes, t) : null].filter(Boolean).join(" · ")}
         </Text>
         {snippet ? (
-          <Text numberOfLines={2} className="mt-1 text-[13px] leading-snug text-muted">
+          <Text numberOfLines={2} className="mt-1 text-subhead leading-snug text-muted">
             <Highlight text={snippet} tokens={tokens} />
           </Text>
         ) : null}
@@ -229,7 +229,7 @@ export function ForYouSearch({
 
   const header = showResults ? (
     !loading && settledQuery === q && !failed && results.length > 0 ? (
-      <Text className="px-4 pb-1 pt-3 text-[12px] font-semibold uppercase tracking-wide text-muted">
+      <Text className="px-4 pb-1 pt-3 text-footnote font-semibold uppercase tracking-wide text-muted">
         {results.length} {results.length === 1 ? "result" : "results"}
       </Text>
     ) : null
@@ -238,20 +238,20 @@ export function ForYouSearch({
       {recent.length > 0 ? (
         <View className="pt-3">
           <View className="flex-row items-center justify-between px-4 pb-1">
-            <Text className="text-[12px] font-semibold uppercase tracking-wide text-muted">{t("foryou.recent")}</Text>
+            <Text className="text-footnote font-semibold uppercase tracking-wide text-muted">{t("foryou.recent")}</Text>
             <Pressable
               onPress={() => {
                 writeRecent([]);
                 setRecent([]);
               }}
             >
-              <Text className="text-[12px] font-semibold text-muted">{t("foryou.clear")}</Text>
+              <Text className="text-footnote font-semibold text-muted">{t("foryou.clear")}</Text>
             </Pressable>
           </View>
           {recent.map((r) => (
             <Pressable key={r} onPress={() => setQuery(r)} className="flex-row items-center gap-3 px-4 py-2.5">
               <Clock size={16} color={colors.muted} />
-              <Text numberOfLines={1} className="flex-1 text-[14px] text-text">
+              <Text numberOfLines={1} className="flex-1 text-callout text-text">
                 {r}
               </Text>
             </Pressable>
@@ -260,7 +260,7 @@ export function ForYouSearch({
       ) : null}
       {popular.length > 0 ? (
         <View className="pt-3">
-          <Text className="px-4 pb-1 text-[12px] font-semibold uppercase tracking-wide text-muted">{t("foryou.trendingNow")}</Text>
+          <Text className="px-4 pb-1 text-footnote font-semibold uppercase tracking-wide text-muted">{t("foryou.trendingNow")}</Text>
           {popular.map((item) => (
             <ResultRow key={item.episode_id} item={item} tokens={[]} onPick={pick} />
           ))}
@@ -272,10 +272,10 @@ export function ForYouSearch({
   const empty =
     showResults && !results.length && !loading && settledQuery === q ? (
       <View className="px-8 pt-16">
-        <Text className="text-center text-[15px] font-semibold text-text">
+        <Text className="text-center text-body font-semibold text-text">
           {failed ? t("foryou.searchUnavailable") : t("foryou.noPromosMatch", { q })}
         </Text>
-        <Text className="mt-1.5 text-center text-[13px] text-muted">
+        <Text className="mt-1.5 text-center text-subhead text-muted">
           {failed ? t("foryou.checkConnection") : t("foryou.tryDifferent")}
         </Text>
       </View>

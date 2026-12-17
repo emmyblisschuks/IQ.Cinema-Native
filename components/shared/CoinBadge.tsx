@@ -11,7 +11,7 @@ export function CoinBadge({ amount, pop = false }: { amount: number; pop?: boole
     <Pop active={pop} trigger={amount} style={{ alignSelf: "flex-start" }}>
       <View className="flex-row items-center gap-1 rounded-full border border-border bg-surface-raised px-2.5 py-1">
         <Icon as={Zap} size={13} tone="gold" fillTone="gold" />
-        <Text className="text-sm font-semibold text-text">{amount.toLocaleString()}</Text>
+        <Text className="text-callout font-semibold text-text">{amount.toLocaleString()}</Text>
       </View>
     </Pop>
   );

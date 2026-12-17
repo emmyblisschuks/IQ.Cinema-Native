@@ -48,15 +48,15 @@ export function EpisodeRow({
 
   const content = (
     <View className="min-w-0 flex-1 flex-row gap-3.5">
-      <View className="overflow-hidden rounded-lg bg-surface-raised" style={{ width: 72, aspectRatio: 3 / 4 }}>
+      <View className="overflow-hidden rounded-lg bg-surface-raised" style={{ width: 72, aspectRatio: 2 / 3 }}>
         {poster ? <Image source={{ uri: poster }} style={{ width: "100%", height: "100%" }} contentFit="cover" /> : null}
         <View className="absolute bottom-1 left-1 rounded-md px-1.5 py-0.5" style={{ backgroundColor: "rgba(0,0,0,0.55)" }}>
-          <Text className="text-[11px] font-bold text-white">{t("common.epShort", { n: row.episode_number })}</Text>
+          <Text className="text-caption font-bold text-white">{t("common.epShort", { n: row.episode_number })}</Text>
         </View>
       </View>
       <View className="min-w-0 flex-1 py-1">
-        <Text numberOfLines={1} className="text-[16px] font-semibold text-text">{t("common.episodeN", { n: row.episode_number })}</Text>
-        <Text className={row.status === "error" ? "mt-1 text-[13px] text-crimson" : "mt-1 text-[13px] text-muted"}>{statusLine(row, t)}</Text>
+        <Text numberOfLines={1} className="text-headline font-semibold text-text">{t("common.episodeN", { n: row.episode_number })}</Text>
+        <Text className={row.status === "error" ? "mt-1 text-subhead text-crimson" : "mt-1 text-subhead text-muted"}>{statusLine(row, t)}</Text>
       </View>
     </View>
   );

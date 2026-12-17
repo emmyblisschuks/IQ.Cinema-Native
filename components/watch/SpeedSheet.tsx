@@ -34,7 +34,7 @@ export function SpeedSheet({
               }}
               className="mx-2 flex-row items-center justify-between rounded-md px-3.5 py-3 active:bg-surface-raised"
             >
-              <Text className={clsx("text-[15px]", active ? "font-semibold text-pink" : "text-text")}>
+              <Text className={clsx("text-body", active ? "font-semibold text-pink" : "text-text")}>
                 {s === 1 ? t("player.speedNormal") : `${s}x`}
               </Text>
               {active ? <Icon as={Check} size={17} tone="pink" /> : null}

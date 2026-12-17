@@ -43,8 +43,8 @@ export default function WithdrawPage() {
 
   if (done) return (
     <SafeAreaView edges={["top"]} className="flex-1 items-center justify-center bg-bg px-8">
-      <Text className="font-display text-xl font-semibold text-text">{t("creator.requestSubmitted")}</Text>
-      <Text className="mt-2 text-center text-sm text-muted">{t("creator.processDays")}</Text>
+      <Text className="font-display text-title-3 font-semibold text-text">{t("creator.requestSubmitted")}</Text>
+      <Text className="mt-2 text-center text-callout text-muted">{t("creator.processDays")}</Text>
       <Button variant="secondary" className="mt-5" onPress={() => router.replace("/creator/dashboard" as never)}>{t("creator.backToDashboard")}</Button>
     </SafeAreaView>
   );
@@ -55,17 +55,17 @@ export default function WithdrawPage() {
         <FadeIn>
           <View className="flex-row items-center gap-3">
             <Pressable onPress={() => router.push("/creator/dashboard" as never)} hitSlop={10}><Icon as={ArrowLeft} size={20} tone="text" /></Pressable>
-            <Text className="font-display text-2xl font-semibold text-text">{t("creator.requestWithdrawal")}</Text>
+            <Text className="font-display text-title-2 font-semibold text-text">{t("creator.requestWithdrawal")}</Text>
           </View>
           <View className="mt-4 rounded-md border border-border bg-surface px-4 py-3">
-            <Text className="text-[12px] text-muted">{t("creator.availableBalance")}</Text>
-            <Text className="mt-1 font-display text-xl font-semibold text-text">₦{available.toLocaleString()}</Text>
+            <Text className="text-footnote text-muted">{t("creator.availableBalance")}</Text>
+            <Text className="mt-1 font-display text-title-3 font-semibold text-text">₦{available.toLocaleString()}</Text>
           </View>
           <View className="mt-5 gap-3">
             <Input placeholder={t("creator.amountNaira")} keyboardType="numeric" value={amount} onChangeText={setAmount} />
             <Input placeholder={t("creator.accountNumber")} keyboardType="numeric" value={account} onChangeText={setAccount} />
             <Input placeholder={t("creator.bankCode")} keyboardType="numeric" value={bankCode} onChangeText={setBankCode} />
-            {error ? <Text className="text-[13px] text-crimson">{error}</Text> : null}
+            {error ? <Text className="text-subhead text-crimson">{error}</Text> : null}
             <Button className="w-full" size="lg" disabled={submitting || !amount || !account || !bankCode} onPress={handleSubmit}>{submitting ? t("creator.submitting") : t("creator.requestWithdrawal")}</Button>
           </View>
         </FadeIn>

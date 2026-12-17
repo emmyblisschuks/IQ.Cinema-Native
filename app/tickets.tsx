@@ -35,12 +35,12 @@ export default function TicketsPage() {
         <FadeIn>
           <View className="flex-row items-center gap-3">
             <Pressable onPress={() => router.push("/profile" as never)} hitSlop={10}><Icon as={ArrowLeft} size={20} tone="text" /></Pressable>
-            <Text className="font-display text-2xl font-semibold text-text">{t("tickets.title")}</Text>
+            <Text className="font-display text-title-2 font-semibold text-text">{t("tickets.title")}</Text>
           </View>
           {loading ? (
             <View className="mt-5 gap-2.5"><Skeleton className="h-20 w-full" /><Skeleton className="h-20 w-full" /></View>
           ) : coupons.length === 0 ? (
-            <View className="mt-16 items-center gap-2"><Icon as={Ticket} size={28} tone="muted" /><Text className="text-[14px] text-muted">{t("tickets.empty")}</Text></View>
+            <View className="mt-16 items-center gap-2"><Icon as={Ticket} size={28} tone="muted" /><Text className="text-callout text-muted">{t("tickets.empty")}</Text></View>
           ) : (
             <View className="mt-5 gap-2.5">
               {coupons.map((c) => {
@@ -53,8 +53,8 @@ export default function TicketsPage() {
                       <Icon as={Ticket} size={20} tone={inactive ? "muted" : "pink"} />
                     </View>
                     <View className="min-w-0 flex-1">
-                      <Text className="text-[14px] font-semibold text-text">{c.name}</Text>
-                      <Text className="mt-0.5 text-[12.5px] text-muted">{t("tickets.discountLine", { pct: c.discount_percent, status: spent ? t("tickets.used") : expired ? t("tickets.expired") : t("tickets.expires", { date: new Date(c.expires_at).toLocaleDateString(lang) }) })}</Text>
+                      <Text className="text-callout font-semibold text-text">{c.name}</Text>
+                      <Text className="mt-0.5 text-footnote text-muted">{t("tickets.discountLine", { pct: c.discount_percent, status: spent ? t("tickets.used") : expired ? t("tickets.expired") : t("tickets.expires", { date: new Date(c.expires_at).toLocaleDateString(lang) }) })}</Text>
                     </View>
                   </View>
                 );

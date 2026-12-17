@@ -38,8 +38,8 @@ export default function CreatorApplyPage() {
   if (done) return (
     <SafeAreaView edges={["top"]} className="flex-1 items-center justify-center bg-bg px-8">
       <FadeIn style={{ alignItems:"center" }}>
-        <Text className="font-display text-xl font-semibold text-text">{t("creator.applicationSent")}</Text>
-        <Text className="mt-2 text-center text-sm text-muted">{t("creator.applicationSentBody")}</Text>
+        <Text className="font-display text-title-3 font-semibold text-text">{t("creator.applicationSent")}</Text>
+        <Text className="mt-2 text-center text-callout text-muted">{t("creator.applicationSentBody")}</Text>
         <Button variant="secondary" className="mt-5" onPress={() => router.replace("/profile" as never)}>{t("creator.backToProfile")}</Button>
       </FadeIn>
     </SafeAreaView>
@@ -51,18 +51,18 @@ export default function CreatorApplyPage() {
         <FadeIn>
           <View className="flex-row items-center gap-3">
             <Pressable onPress={() => router.push("/profile" as never)} hitSlop={10}><Icon as={ArrowLeft} size={20} tone="text" /></Pressable>
-            <Text className="font-display text-2xl font-semibold text-text">{t("creator.becomeCreator")}</Text>
+            <Text className="font-display text-title-2 font-semibold text-text">{t("creator.becomeCreator")}</Text>
           </View>
-          <Text className="mt-2 text-[13px] leading-relaxed text-muted">{t("creator.applyIntro")}</Text>
+          <Text className="mt-2 text-subhead leading-relaxed text-muted">{t("creator.applyIntro")}</Text>
           <View className="mt-6 gap-3">
-            <TextInput multiline numberOfLines={4} placeholder={t("creator.aboutWork")} value={bio} onChangeText={setBio} className="w-full rounded-md border border-border bg-surface px-4 py-3 text-[14px] text-text" style={{ textAlignVertical:"top", minHeight:96 }} />
+            <TextInput multiline numberOfLines={4} placeholder={t("creator.aboutWork")} value={bio} onChangeText={setBio} className="w-full rounded-md border border-border bg-surface px-4 py-3 text-callout text-text" style={{ textAlignVertical:"top", minHeight:96 }} />
             <Pressable onPress={() => setGenreOpen(true)} className="h-12 w-full flex-row items-center justify-between rounded-md border border-border bg-surface px-4">
-              <Text className={primaryGenre ? "text-[14px] text-text" : "text-[14px] text-muted"}>{primaryGenre || t("creator.primaryGenre")}</Text>
+              <Text className={primaryGenre ? "text-callout text-text" : "text-callout text-muted"}>{primaryGenre || t("creator.primaryGenre")}</Text>
               <Icon as={ChevronDown} size={18} tone="muted" />
             </Pressable>
             <Input placeholder={t("creator.portfolioLink")} value={portfolioUrl} onChangeText={setPortfolioUrl} keyboardType="url" autoCapitalize="none" />
             <Input placeholder={t("creator.sampleLink")} value={sampleUrl} onChangeText={setSampleUrl} keyboardType="url" autoCapitalize="none" />
-            {error ? <Text className="text-[13px] text-crimson">{error}</Text> : null}
+            {error ? <Text className="text-subhead text-crimson">{error}</Text> : null}
             <Button className="w-full" size="lg" disabled={submitting||!bio.trim()} onPress={handleSubmit}>{submitting?t("creator.submitting"):t("creator.submitApplication")}</Button>
           </View>
         </FadeIn>
@@ -71,7 +71,7 @@ export default function CreatorApplyPage() {
         <View className="pb-2">
           {genres.map((g) => (
             <Pressable key={g} onPress={() => { setPrimaryGenre(g); setGenreOpen(false); }} className="mx-2 rounded-md px-3.5 py-3 active:bg-surface-raised">
-              <Text className={`text-[15px] ${primaryGenre===g?"font-semibold text-pink":"text-text"}`}>{g}</Text>
+              <Text className={`text-body ${primaryGenre===g?"font-semibold text-pink":"text-text"}`}>{g}</Text>
             </Pressable>
           ))}
         </View>

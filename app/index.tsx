@@ -14,6 +14,8 @@ import { HomeSkeleton } from "@/components/home/HomeSkeleton";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { Text } from "@/components/ui/Text";
 import { useI18n } from "@/hooks/useI18n";
+import { Button } from "@/components/ui/Button";
+import type { MessageKey } from "@/lib/i18n/messages";
 
 const supabase = createClient();
 
@@ -32,7 +34,8 @@ type HomeData = {
   exclusive: ExclusiveTitle | null;
   gridTitles: HomeTitle[];
   genres: string[];
-  heading: string;
+  headingKey: MessageKey;
+  headingGenre?: string;
   firstEpisodeByTitle: Map<string, string>;
 };
 
@@ -45,23 +48,27 @@ async function getHomeData({ tab, genre }: SearchParams): Promise<HomeData> {
     .eq("status", "published")
     .limit(12);
 
-  let heading = "Popular Choices";
+  // Headings come from the shared message catalogue (they used to be
+  // hard-coded English strings, so French users saw English here).
+  let headingKey: MessageKey = "home.popularChoices";
+  let headingGenre: string | undefined;
 
   if (activeTab === "new") {
     gridQuery = gridQuery.order("published_at", { ascending: false });
-    heading = "New Releases";
+    headingKey = "home.newReleases";
   } else if (activeTab === "ranking") {
     gridQuery = gridQuery.order("total_unique_views", { ascending: false });
-    heading = "Top Ranking";
+    headingKey = "home.topRanking";
   } else if (activeTab === "genre" && genre) {
     gridQuery = gridQuery.eq("genre", genre).order("total_unique_views", { ascending: false });
-    heading = `${genre} Picks`;
+    headingKey = "home.genrePicks";
+    headingGenre = genre;
   } else {
     gridQuery = gridQuery.order("total_unique_views", { ascending: false });
   }
 
   // These three don't depend on each other, so run them concurrently.
-  const [{ data: featured }, { data: gridTitles }, { data: usedGenreRows }] = await Promise.all([
+  const [featuredRes, gridRes, genreRes] = await Promise.all([
     supabase
       .from("titles")
       .select("id, slug, title, poster_url, banner_url, total_unique_views, genre")
@@ -74,6 +81,13 @@ async function getHomeData({ tab, genre }: SearchParams): Promise<HomeData> {
     // not the full catalog in the `genres` table.
     supabase.from("titles").select("genre").eq("status", "published").not("genre", "is", null),
   ]);
+  // supabase-js resolves (not rejects) on failure, so a network or RLS error
+  // used to render as an empty catalogue. Surface it so the screen can show
+  // the error state with a retry instead.
+  if (featuredRes.error || gridRes.error) throw featuredRes.error ?? gridRes.error;
+  const featured = featuredRes.data;
+  const gridTitles = gridRes.data;
+  const usedGenreRows = genreRes.data;
 
   const genres = Array.from(new Set((usedGenreRows ?? []).map((r: { genre: string }) => r.genre))).sort() as string[];
 
@@ -117,7 +131,8 @@ async function getHomeData({ tab, genre }: SearchParams): Promise<HomeData> {
     exclusive: exclusive as ExclusiveTitle | null,
     gridTitles: (gridTitles ?? []) as HomeTitle[],
     genres,
-    heading,
+    headingKey,
+    headingGenre,
     firstEpisodeByTitle,
   };
 }
@@ -160,8 +175,11 @@ export default function HomePage() {
     return (
       <SafeAreaView edges={["top"]} className="flex-1 bg-bg">
         {failed ? (
-          <View className="mt-16 px-6">
-            <Text className="text-center text-sm text-muted">{t("home.loadError")}</Text>
+          <View className="mt-16 items-center px-6">
+            <Text className="text-center text-callout text-muted">{t("home.loadError")}</Text>
+            <Button variant="secondary" size="sm" className="mt-4" onPress={load}>
+              {t("common.retry")}
+            </Button>
           </View>
         ) : (
           <HomeSkeleton />
@@ -170,7 +188,7 @@ export default function HomePage() {
     );
   }
 
-  const { featured, exclusive, gridTitles, genres, heading, firstEpisodeByTitle } = data;
+  const { featured, exclusive, gridTitles, genres, headingKey, headingGenre, firstEpisodeByTitle } = data;
 
   return (
     <SafeAreaView edges={["top"]} className="flex-1 bg-bg">
@@ -201,7 +219,8 @@ export default function HomePage() {
             />
 
             <PopularGrid
-              heading={heading}
+              headingKey={headingKey}
+              headingGenre={headingGenre}
               titles={gridTitles.map((t) => ({
                 ...t,
                 first_episode_id: firstEpisodeByTitle.get(t.id) ?? null,
@@ -210,8 +229,8 @@ export default function HomePage() {
 
             {!featured && !gridTitles.length && (
               <View className="mt-16 px-6">
-                <Text className="font-display text-center text-lg text-text">{t("home.nothingPublished")}</Text>
-                <Text className="mt-1.5 text-center text-sm text-muted">
+                <Text className="font-display text-center text-headline text-text">{t("home.nothingPublished")}</Text>
+                <Text className="mt-1.5 text-center text-callout text-muted">
                   {t("home.nothingPublishedBody")}
                 </Text>
               </View>

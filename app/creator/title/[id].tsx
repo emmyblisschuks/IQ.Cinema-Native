@@ -55,7 +55,7 @@ const uuid = () =>
 function Chip({ label, active, onPress }: { label: string; active: boolean; onPress: () => void }) {
   return (
     <Pressable onPress={onPress} className={clsx("rounded-full border px-3.5 py-2", active ? "border-pink bg-pink" : "border-border bg-surface")}>
-      <Text className={clsx("text-[13px] font-medium", active ? "text-white" : "text-text")}>{label}</Text>
+      <Text className={clsx("text-subhead font-medium", active ? "text-white" : "text-text")}>{label}</Text>
     </Pressable>
   );
 }
@@ -211,7 +211,7 @@ export default function ManageTitleScreen() {
   if (!title || (user && title.creator_id !== user.id)) {
     return (
       <SafeAreaView className="flex-1 items-center justify-center bg-bg px-8">
-        <Text className="text-center text-[14px] text-muted">{t("manage.notFound")}</Text>
+        <Text className="text-center text-callout text-muted">{t("manage.notFound")}</Text>
         <Button variant="secondary" className="mt-4" onPress={back}>{t("common.back")}</Button>
       </SafeAreaView>
     );
@@ -236,29 +236,29 @@ export default function ManageTitleScreen() {
               <Pressable onPress={back} hitSlop={10} accessibilityLabel={t("common.back")}>
                 <Icon as={ArrowLeft} size={20} tone="text" />
               </Pressable>
-              <Text numberOfLines={1} className="min-w-0 flex-1 font-display text-2xl font-semibold text-text">{title.title}</Text>
+              <Text numberOfLines={1} className="min-w-0 flex-1 font-display text-title-2 font-semibold text-text">{title.title}</Text>
             </View>
 
             <View className="mt-3 flex-row flex-wrap items-center gap-2">
               <View className="rounded-full px-2.5 py-1" style={{ backgroundColor: tone.bg }}>
-                <Text className="text-[11px] font-semibold" style={{ color: tone.fg }}>{t(`creator.status.${title.status}`)}</Text>
+                <Text className="text-caption font-semibold" style={{ color: tone.fg }}>{t(`creator.status.${title.status}`)}</Text>
               </View>
               {title.content_rating ? (
-                <View className="rounded border border-border px-1.5 py-0.5"><Text className="text-[11px] font-semibold text-muted">{title.content_rating}</Text></View>
+                <View className="rounded border border-border px-1.5 py-0.5"><Text className="text-caption font-semibold text-muted">{title.content_rating}</Text></View>
               ) : null}
-              {title.genre ? <Text className="text-[12px] text-muted">{title.genre}</Text> : null}
+              {title.genre ? <Text className="text-footnote text-muted">{title.genre}</Text> : null}
             </View>
 
             {title.status === "rejected" && title.admin_review_note ? (
               <View className="mt-3 rounded-md bg-crimson-soft px-4 py-3">
-                <Text className="text-[13px] font-semibold text-crimson">{t("manage.declined")}</Text>
-                <Text className="mt-0.5 text-[13px] text-crimson">{title.admin_review_note}</Text>
+                <Text className="text-subhead font-semibold text-crimson">{t("manage.declined")}</Text>
+                <Text className="mt-0.5 text-subhead text-crimson">{title.admin_review_note}</Text>
               </View>
             ) : null}
             {title.review_ignored_at && title.status === "in_review" ? (
-              <View className="mt-3 rounded-md bg-surface-raised px-4 py-3"><Text className="text-[13px] text-text">{t("manage.stillInReview")}</Text></View>
+              <View className="mt-3 rounded-md bg-surface-raised px-4 py-3"><Text className="text-subhead text-text">{t("manage.stillInReview")}</Text></View>
             ) : null}
-            {error ? <Text className="mt-3 text-[13px] text-crimson">{error}</Text> : null}
+            {error ? <Text className="mt-3 text-subhead text-crimson">{error}</Text> : null}
 
             <View className="mt-4 flex-row flex-wrap gap-2">
               {canSubmit ? (
@@ -277,7 +277,7 @@ export default function ManageTitleScreen() {
               </Button>
             </View>
             {canSubmit && !hasFinalized ? (
-              <Text className="mt-2 text-[12px] text-muted">{t(isPart ? "manage.finalizeFirst.part" : "manage.finalizeFirst.episode")}</Text>
+              <Text className="mt-2 text-footnote text-muted">{t(isPart ? "manage.finalizeFirst.part" : "manage.finalizeFirst.episode")}</Text>
             ) : null}
 
             {editing ? (
@@ -289,7 +289,7 @@ export default function ManageTitleScreen() {
                 <Input value={editSynopsis} onChangeText={setEditSynopsis} placeholder={t("upload.synopsis")} multiline style={{ height: 96, paddingTop: 12, textAlignVertical: "top" }} />
 
                 <View>
-                  <Text className="mb-2 text-[13px] font-semibold text-muted">{t("foryou.collection")}</Text>
+                  <Text className="mb-2 text-subhead font-semibold text-muted">{t("foryou.collection")}</Text>
                   <View className="flex-row flex-wrap gap-2">
                     {CATEGORIES.map((c) => <Chip key={c.value} label={t(c.labelKey)} active={editCategory === c.value} onPress={() => setEditCategory(c.value)} />)}
                   </View>
@@ -297,7 +297,7 @@ export default function ManageTitleScreen() {
 
                 {genres.length > 0 ? (
                   <View>
-                    <Text className="mb-2 text-[13px] font-semibold text-muted">{t("upload.genre")}</Text>
+                    <Text className="mb-2 text-subhead font-semibold text-muted">{t("upload.genre")}</Text>
                     <View className="flex-row flex-wrap gap-2">
                       <Chip label={t("manage.noGenre")} active={!editGenre} onPress={() => setEditGenre("")} />
                       {genres.map((g) => <Chip key={g} label={genreLabel(g)} active={editGenre === g} onPress={() => setEditGenre(g)} />)}
@@ -307,7 +307,7 @@ export default function ManageTitleScreen() {
 
                 {genres.length > 0 ? (
                   <View>
-                    <Text className="mb-2 text-[13px] font-semibold text-muted">{t("manage.tags")}</Text>
+                    <Text className="mb-2 text-subhead font-semibold text-muted">{t("manage.tags")}</Text>
                     <View className="flex-row flex-wrap gap-2">
                       {genres.filter((g) => g !== editGenre).map((g) => (
                         <Chip key={g} label={genreLabel(g)} active={editTags.includes(g)} onPress={() => setEditTags((prev) => (prev.includes(g) ? prev.filter((x) => x !== g) : [...prev, g]))} />
@@ -317,7 +317,7 @@ export default function ManageTitleScreen() {
                 ) : null}
 
                 <View>
-                  <Text className="mb-2 text-[13px] font-semibold text-muted">{t("upload.rating")}</Text>
+                  <Text className="mb-2 text-subhead font-semibold text-muted">{t("upload.rating")}</Text>
                   <View className="flex-row flex-wrap gap-2">
                     {CONTENT_RATINGS.map((r) => <Chip key={r.value} label={t(`rating.${r.value}`)} active={editRating === r.value} onPress={() => setEditRating(r.value)} />)}
                   </View>
@@ -327,7 +327,7 @@ export default function ManageTitleScreen() {
                   <View className="h-16 w-12 items-center justify-center overflow-hidden rounded-md bg-surface-raised">
                     {editPoster || title.poster_url ? <Image source={{ uri: editPoster?.uri ?? title.poster_url! }} style={{ width: 48, height: 64 }} contentFit="cover" /> : <Icon as={ImagePlus} size={20} tone="muted" />}
                   </View>
-                  <Text className="flex-1 text-[13.5px] text-text">{t("manage.replacePoster")}</Text>
+                  <Text className="flex-1 text-subhead text-text">{t("manage.replacePoster")}</Text>
                 </Pressable>
 
                 <Button disabled={busy !== null || !editTitle.trim()} onPress={saveDetails}>
@@ -339,15 +339,15 @@ export default function ManageTitleScreen() {
             {/* Episodes */}
             <View className="mt-7">
               <View className="flex-row items-center justify-between">
-                <Text className="font-display text-[16px] font-semibold text-text">{t(`manage.unitHeading.${unit}`)}</Text>
+                <Text className="font-display text-headline font-semibold text-text">{t(`manage.unitHeading.${unit}`)}</Text>
                 <Pressable onPress={() => router.push(`/creator/upload?titleId=${title.id}` as never)} className="flex-row items-center gap-1.5" hitSlop={8}>
                   <Icon as={Plus} size={15} tone="pink" />
-                  <Text className="text-[13px] font-semibold text-pink">{t(`upload.addUnit.${unit}`)}</Text>
+                  <Text className="text-subhead font-semibold text-pink">{t(`upload.addUnit.${unit}`)}</Text>
                 </Pressable>
               </View>
 
               {numbered.length === 0 ? (
-                <Text className="mt-3 text-[13px] text-muted">{t(`manage.noUnits.${unit}`)}</Text>
+                <Text className="mt-3 text-subhead text-muted">{t(`manage.noUnits.${unit}`)}</Text>
               ) : (
                 <View className="mt-3 gap-2">
                   {numbered.map((e) => (
@@ -357,12 +357,12 @@ export default function ManageTitleScreen() {
                       className="flex-row items-center gap-3 rounded-lg border border-border bg-surface px-3 py-2.5"
                     >
                       <Icon as={Film} size={16} tone="muted" />
-                      <Text numberOfLines={1} className="flex-1 text-[13.5px] text-text">
+                      <Text numberOfLines={1} className="flex-1 text-subhead text-text">
                         {unitN(e.episode_number)}
                         {e.name ? ` · ${e.name}` : ""}
                         {e.is_promo ? t("manage.currentlyPromo") : ""}
                       </Text>
-                      <Text className="text-[12px] text-muted">{t(`upload.status.${e.status}`)}</Text>
+                      <Text className="text-footnote text-muted">{t(`upload.status.${e.status}`)}</Text>
                     </Pressable>
                   ))}
                 </View>
@@ -371,30 +371,30 @@ export default function ManageTitleScreen() {
 
             {/* Promo */}
             <View className="mt-7">
-              <Text className="font-display text-[16px] font-semibold text-text">{t("manage.promoEpisode")}</Text>
-              <Text className="mt-1 text-[12.5px] leading-relaxed text-muted">{t(`manage.promoHint.${unit}`)}</Text>
+              <Text className="font-display text-headline font-semibold text-text">{t("manage.promoEpisode")}</Text>
+              <Text className="mt-1 text-footnote leading-relaxed text-muted">{t(`manage.promoHint.${unit}`)}</Text>
 
               {promoClip ? (
                 <View className="mt-3 rounded-lg border border-border bg-surface px-3 py-2.5">
-                  <Text className="text-[13.5px] text-text">{t("manage.dedicatedPromoClip")}</Text>
-                  <Text className="mt-0.5 text-[12px] text-muted">{t(`upload.status.${promoClip.status}`)}{promoClip.is_promo ? t("manage.currentlyPromo") : ""}</Text>
+                  <Text className="text-subhead text-text">{t("manage.dedicatedPromoClip")}</Text>
+                  <Text className="mt-0.5 text-footnote text-muted">{t(`upload.status.${promoClip.status}`)}{promoClip.is_promo ? t("manage.currentlyPromo") : ""}</Text>
                 </View>
               ) : null}
 
               {numbered.length === 0 && !promoClip ? (
-                <Text className="mt-3 text-[13px] text-muted">{t(`manage.noUnitsPromo.${unit}`)}</Text>
+                <Text className="mt-3 text-subhead text-muted">{t(`manage.noUnitsPromo.${unit}`)}</Text>
               ) : (
                 <View className="mt-3 gap-2">
                   {numbered.map((e) => (
                     <View key={e.id} className="flex-row items-center justify-between rounded-lg border border-border bg-surface px-3 py-2">
-                      <Text className="text-[13.5px] text-text">{unitN(e.episode_number)}</Text>
+                      <Text className="text-subhead text-text">{unitN(e.episode_number)}</Text>
                       {e.is_promo ? (
-                        <Text className="text-[12px] font-semibold text-pink">{t("manage.promo")}</Text>
+                        <Text className="text-footnote font-semibold text-pink">{t("manage.promo")}</Text>
                       ) : e.status !== "published" ? (
-                        <Text className="text-[12px] text-muted">{t("manage.publishFirst")}</Text>
+                        <Text className="text-footnote text-muted">{t("manage.publishFirst")}</Text>
                       ) : (
                         <Pressable onPress={() => rpc(`promo-${e.id}`)} disabled={busy !== null} hitSlop={8}>
-                          <Text className="text-[13px] font-semibold text-pink">{busy === `promo-${e.id}` ? t("manage.settingPromo") : t("manage.setAsPromo")}</Text>
+                          <Text className="text-subhead font-semibold text-pink">{busy === `promo-${e.id}` ? t("manage.settingPromo") : t("manage.setAsPromo")}</Text>
                         </Pressable>
                       )}
                     </View>
@@ -403,7 +403,7 @@ export default function ManageTitleScreen() {
               )}
 
               <Pressable onPress={() => router.push(`/creator/upload?titleId=${title.id}&promo=1` as never)} className="mt-3" hitSlop={8}>
-                <Text className="text-[13px] font-semibold text-pink">{t("manage.uploadPromoInstead")}</Text>
+                <Text className="text-subhead font-semibold text-pink">{t("manage.uploadPromoInstead")}</Text>
               </Pressable>
             </View>
           </FadeIn>

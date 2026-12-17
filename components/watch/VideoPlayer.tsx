@@ -549,7 +549,7 @@ export function VideoPlayer({
           top: Animated.subtract(BAR_HEIGHT / 2, Animated.multiply(thumbSize, 0.5)),
           transform: [{ translateX: thumbX }],
           borderWidth: dragging ? 4 : 0,
-          borderColor: "rgba(255,42,105,0.6)",
+          borderColor: "rgba(255,51,102,0.6)",
           shadowColor: "#000",
           shadowOpacity: 0.25,
           shadowRadius: 6,
@@ -599,7 +599,7 @@ export function VideoPlayer({
           style={[seekFlash.side === "left" ? { left: 0 } : { right: 0 }, { opacity: flashOpacity, transform: [{ scale: flashScale }] }]}
         >
           {seekFlash.side === "left" ? <RotateCcw size={26} color="#fff" /> : <RotateCw size={26} color="#fff" />}
-          <Text className="text-[13px] font-semibold text-white">{SEEK_SECONDS}s</Text>
+          <Text className="text-subhead font-semibold text-white">{SEEK_SECONDS}s</Text>
         </Animated.View>
       ) : null}
 
@@ -616,7 +616,7 @@ export function VideoPlayer({
             style={({ pressed }) => (pressed ? { transform: [{ scale: 0.92 }] } : null)}
           >
             <RotateCcw size={22} color="#fff" />
-            <Text className="absolute text-[9px] font-bold text-white" style={{ marginTop: 1 }}>{SEEK_SECONDS}</Text>
+            <Text className="absolute text-micro font-bold text-white" style={{ marginTop: 1 }}>{SEEK_SECONDS}</Text>
           </Pressable>
           <Pressable
             onPress={() => {
@@ -639,7 +639,7 @@ export function VideoPlayer({
             style={({ pressed }) => (pressed ? { transform: [{ scale: 0.92 }] } : null)}
           >
             <RotateCw size={22} color="#fff" />
-            <Text className="absolute text-[9px] font-bold text-white" style={{ marginTop: 1 }}>{SEEK_SECONDS}</Text>
+            <Text className="absolute text-micro font-bold text-white" style={{ marginTop: 1 }}>{SEEK_SECONDS}</Text>
           </Pressable>
         </View>
       </FadeLayer>
@@ -702,7 +702,7 @@ export function VideoPlayer({
             ) : null}
           </View>
           <View className="rounded-full bg-black/70 px-2.5 py-1">
-            <Text className="text-[11px] font-semibold text-white">
+            <Text className="text-caption font-semibold text-white">
               {formatTime(scrubTime)} / {formatTime(duration)}
             </Text>
           </View>
@@ -733,14 +733,14 @@ export function VideoPlayer({
               {title ? (
                 <Text
                   onLayout={(e) => setTitleH(e.nativeEvent.layout.height)}
-                  className="text-[16px] font-semibold text-white"
+                  className="text-headline font-semibold text-white"
                   style={shadow}
                 >
                   {title}
                 </Text>
               ) : null}
               {synopsis ? (
-                <Text numberOfLines={3} className="mt-0.5 text-[12px] leading-snug text-white/80" style={shadow}>
+                <Text numberOfLines={3} className="mt-0.5 text-footnote leading-snug text-white/80" style={shadow}>
                   {synopsis}
                 </Text>
               ) : null}
@@ -755,7 +755,7 @@ export function VideoPlayer({
 
           <View className="flex-row items-center gap-2.5">
             <Text
-              className="text-[11px] font-medium"
+              className="text-caption font-medium"
               style={{
                 minWidth: 34,
                 color: dragging ? "#fff" : "rgba(255,255,255,0.9)",
@@ -766,7 +766,7 @@ export function VideoPlayer({
             </Text>
             {bar}
             <Text
-              className="text-right text-[11px] font-medium"
+              className="text-right text-caption font-medium"
               style={{
                 minWidth: 34,
                 color: dragging ? "#fff" : "rgba(255,255,255,0.9)",

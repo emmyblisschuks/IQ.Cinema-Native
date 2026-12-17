@@ -156,7 +156,7 @@ export default function LibraryPage() {
             <View className="mt-5 flex-row flex-wrap gap-x-3 gap-y-5">
               {[1, 2, 3, 4, 5, 6].map((i) => (
                 <View key={i} style={{ width: cell }}>
-                  <Skeleton className="w-full rounded-lg" style={{ aspectRatio: 3 / 4 }} />
+                  <Skeleton className="w-full rounded-lg" style={{ aspectRatio: 2 / 3 }} />
                   <Skeleton className="mt-2 h-3.5 w-4/5" />
                   <Skeleton className="mt-1.5 h-3 w-1/2" />
                 </View>
@@ -166,7 +166,7 @@ export default function LibraryPage() {
 
           {error && user && items === null ? (
             <View className="mt-12 items-center">
-              <Text className="text-sm text-muted">{t("library.loadError")}</Text>
+              <Text className="text-callout text-muted">{t("library.loadError")}</Text>
               <Button variant="secondary" size="sm" className="mt-3" onPress={refresh}>
                 {t("common.retry")}
               </Button>
@@ -181,7 +181,7 @@ export default function LibraryPage() {
                 <View className="gap-6">
                   {groups.map((group) => (
                     <View key={group.label}>
-                      <Text className="mb-3 text-[19px] font-medium text-text">{group.label}</Text>
+                      <Text className="mb-3 text-title-3 font-medium text-text">{group.label}</Text>
                       <View className="gap-4">
                         {group.items.map((item) => (
                           <HistoryRow
@@ -213,12 +213,12 @@ export default function LibraryPage() {
                 </View>
               )}
 
-              <Text className="mt-8 pb-2 text-center text-[15px] text-muted/70">{t("downloads.theEnd")}</Text>
+              <Text className="mt-8 pb-2 text-center text-body text-muted/70">{t("downloads.theEnd")}</Text>
             </FadeIn>
           ) : null}
 
           {error && items !== null ? (
-            <Text className="mt-4 text-center text-[13px] text-crimson">Something went wrong: {error}</Text>
+            <Text className="mt-4 text-center text-subhead text-crimson">Something went wrong: {error}</Text>
           ) : null}
         </FadeIn>
       </PullToRefresh>
@@ -235,7 +235,7 @@ export default function LibraryPage() {
 
       <BottomSheet open={confirmOpen} onClose={() => setConfirmOpen(false)} title={confirmCopy.title}>
         <View className="px-5 pb-5">
-          <Text className="text-[14px] leading-relaxed text-muted">
+          <Text className="text-callout leading-relaxed text-muted">
             {selected.size === 1 ? t("library.titleCount", { n: 1 }) : t("library.titlesCount", { n: selected.size })}. {confirmCopy.body}
           </Text>
           <View className="mt-5 flex-row gap-3">

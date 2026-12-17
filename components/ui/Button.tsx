@@ -2,37 +2,48 @@
 
 import { Children, forwardRef, isValidElement, type ReactNode } from "react";
 import { Pressable, View, type PressableProps } from "react-native";
-import { LinearGradient } from "expo-linear-gradient";
 import clsx from "clsx";
 import { Text } from "@/components/ui/Text";
 import { IconToneContext, type Tone } from "@/components/ui/Icon";
+import { BRAND } from "@/lib/theme";
 
-type Variant = "primary" | "secondary" | "ghost" | "danger";
+export type ButtonVariant = "primary" | "inverse" | "secondary" | "ghost" | "gold" | "danger";
 type Size = "sm" | "md" | "lg" | "icon";
 
-// Same brand treatments as the web Button: pink → crimson gradient primary,
-// solid crimson for consequential actions.
-const variants: Record<Variant, { box: string; text: string; tone: Tone | string }> = {
-  primary: { box: "", text: "text-white", tone: "white" },
-  secondary: { box: "border border-border bg-surface-raised", text: "text-text", tone: "text" },
+// Same button language as the web (components/ui/Button.tsx):
+//   primary   — solid brand rose: the one commit action on a screen
+//   inverse   — white-on-dark / black-on-light: "Play", the hero action
+//   secondary — translucent tint, reads on surfaces and over artwork
+//   ghost     — text-only
+//   gold      — coins / VIP purchase
+//   danger    — destructive confirm
+const variants: Record<ButtonVariant, { box: string; text: string; tone: Tone | string }> = {
+  primary: { box: "bg-pink", text: "text-white", tone: "white" },
+  inverse: { box: "bg-text", text: "text-bg", tone: "bg" },
+  secondary: { box: "bg-text/10", text: "text-text", tone: "text" },
   ghost: { box: "bg-transparent", text: "text-text", tone: "text" },
+  gold: { box: "bg-gold", text: "text-[rgb(24,18,6)]", tone: "rgb(24,18,6)" },
   danger: { box: "bg-crimson", text: "text-white", tone: "white" },
 };
 
 const sizes: Record<Size, { box: string; text: string }> = {
-  sm: { box: "h-9 px-3.5 gap-1.5", text: "text-sm" },
-  md: { box: "h-11 px-5 gap-2", text: "text-[15px]" },
-  lg: { box: "h-14 px-6 gap-2", text: "text-base" },
-  icon: { box: "h-11 w-11 p-0", text: "text-[15px]" },
+  sm: { box: "h-9 px-4 gap-1.5", text: "text-subhead" },
+  md: { box: "h-11 px-5 gap-2", text: "text-body" },
+  lg: { box: "h-12 px-6 gap-2", text: "text-body" },
+  icon: { box: "h-11 w-11 p-0", text: "text-body" },
 };
 
 const glow = {
-  primary: { shadowColor: "rgb(255,42,105)", shadowOpacity: 0.55, shadowRadius: 14, shadowOffset: { width: 0, height: 8 }, elevation: 6 },
-  danger: { shadowColor: "rgb(150,45,40)", shadowOpacity: 0.45, shadowRadius: 14, shadowOffset: { width: 0, height: 8 }, elevation: 5 },
+  primary: { shadowColor: BRAND.accent, shadowOpacity: 0.45, shadowRadius: 16, shadowOffset: { width: 0, height: 8 }, elevation: 5 },
+  gold: { shadowColor: BRAND.gold, shadowOpacity: 0.4, shadowRadius: 16, shadowOffset: { width: 0, height: 8 }, elevation: 4 },
 } as const;
 
+// Text-style classes that are sizes/alignment, not colours.
+const NON_COLOR_TEXT =
+  /(^|\s)text-(?!\[?\d|micro\b|caption\b|footnote\b|subhead\b|callout\b|body\b|headline\b|title-|display|left\b|center\b|right\b)/;
+
 export interface ButtonProps extends Omit<PressableProps, "children"> {
-  variant?: Variant;
+  variant?: ButtonVariant;
   size?: Size;
   className?: string;
   textClassName?: string;
@@ -46,11 +57,11 @@ export const Button = forwardRef<View, ButtonProps>(
 
     // A caller-supplied text color (e.g. `text-crimson`) replaces the
     // variant's own, rather than fighting it in the generated stylesheet.
-    const overridesColor = !!textClassName && /(^|\s)text-(?!\[?\d|xs\b|sm\b|base\b|lg\b|xl\b|left|center|right)/.test(textClassName);
+    const overridesColor = !!textClassName && NON_COLOR_TEXT.test(textClassName);
 
     const content = Children.map(children, (child) =>
       typeof child === "string" || typeof child === "number" ? (
-        <Text className={clsx("font-semibold tracking-tight", s.text, !overridesColor && v.text, textClassName)}>{child}</Text>
+        <Text className={clsx("font-semibold", s.text, !overridesColor && v.text, textClassName)}>{child}</Text>
       ) : isValidElement(child) || child == null ? (
         child
       ) : (
@@ -62,28 +73,22 @@ export const Button = forwardRef<View, ButtonProps>(
       <Pressable
         ref={ref}
         disabled={disabled}
+        accessibilityRole="button"
+        accessibilityState={{ disabled: !!disabled }}
         className={clsx(
-          "shrink-0 flex-row items-center justify-center rounded-md",
+          "shrink-0 flex-row items-center justify-center rounded-full",
           v.box,
           s.box,
-          disabled && "opacity-50",
+          disabled && "opacity-40",
           className
         )}
         style={(state) => [
           !disabled && variant in glow ? glow[variant as keyof typeof glow] : null,
-          state.pressed && !disabled ? { transform: [{ scale: 0.98 }], opacity: 0.92 } : null,
+          state.pressed && !disabled ? { transform: [{ scale: 0.97 }], opacity: 0.9 } : null,
           typeof style === "function" ? style(state) : style,
         ]}
         {...props}
       >
-        {variant === "primary" && (
-          <LinearGradient
-            colors={["rgb(255,42,105)", "rgb(150,45,40)"]}
-            start={{ x: 0, y: 0.5 }}
-            end={{ x: 1, y: 0.5 }}
-            style={{ position: "absolute", left: 0, right: 0, top: 0, bottom: 0, borderRadius: 10 }}
-          />
-        )}
         <IconToneContext.Provider value={v.tone as Tone}>{content}</IconToneContext.Provider>
       </Pressable>
     );

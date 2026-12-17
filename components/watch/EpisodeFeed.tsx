@@ -404,13 +404,13 @@ export function EpisodeFeed({ initialEpisodeId }: { initialEpisodeId: string }) 
   if (loadFailed) {
     return (
       <View className="flex-1 items-center justify-center gap-4 bg-black px-10">
-        <Text className="font-display text-center text-[20px] font-semibold text-white">{t("watch.loadFailed")}</Text>
-        <Text className="text-center text-[14px] text-white/70">{t("foryou.checkConnection")}</Text>
+        <Text className="font-display text-center text-title-3 font-semibold text-white">{t("watch.loadFailed")}</Text>
+        <Text className="text-center text-callout text-white/70">{t("foryou.checkConnection")}</Text>
         <Button size="lg" className="w-full" onPress={() => setReloadKey((k) => k + 1)}>
           {t("common.retry")}
         </Button>
         <Button variant="ghost" onPress={goBack}>
-          <Text className="text-[14px] text-white/50">{t("common.backArrow")}</Text>
+          <Text className="text-callout text-white/50">{t("common.backArrow")}</Text>
         </Button>
       </View>
     );
@@ -448,17 +448,17 @@ export function EpisodeFeed({ initialEpisodeId }: { initialEpisodeId: string }) 
       const cost = item.unlock_cost_coins ?? title!.default_episode_unlock_coins;
       return (
         <View className="flex-1 items-center justify-center gap-5 bg-black px-10">
-          <Text className="font-display text-center text-[22px] font-semibold text-white">EP.{item.episode_number} is locked</Text>
-          <Text className="text-center text-[14px] text-white/70">Unlock this episode for {cost} coins to keep watching.</Text>
-          {unlockError ? <Text className="text-center text-[13px] text-crimson">{unlockError}</Text> : null}
+          <Text className="font-display text-center text-title-3 font-semibold text-white">EP.{item.episode_number} is locked</Text>
+          <Text className="text-center text-callout text-white/70">Unlock this episode for {cost} coins to keep watching.</Text>
+          {unlockError ? <Text className="text-center text-subhead text-crimson">{unlockError}</Text> : null}
           <Button size="lg" className="w-full" disabled={unlocking} onPress={handleUnlock}>
             {unlocking ? t("watch.unlocking") : t("watch.unlockFor", { n: cost })}
           </Button>
           <Button variant="ghost" onPress={() => router.push("/wallet" as never)}>
-            <Text className="text-[14px] text-white/70 underline">{t("watch.getMoreCoins")}</Text>
+            <Text className="text-callout text-white/70 underline">{t("watch.getMoreCoins")}</Text>
           </Button>
           <Button variant="ghost" onPress={goBack}>
-            <Text className="text-[14px] text-white/50">{t("common.backArrow")}</Text>
+            <Text className="text-callout text-white/50">{t("common.backArrow")}</Text>
           </Button>
         </View>
       );
@@ -467,12 +467,12 @@ export function EpisodeFeed({ initialEpisodeId }: { initialEpisodeId: string }) 
     if (!item.video_url || failedIds.has(item.id)) {
       return (
         <View className="flex-1 items-center justify-center gap-4 bg-black px-10">
-          <Text className="text-center text-[15px] text-white/80">{!item.video_url ? t("watch.noVideo") : t("watch.videoLoadFailed")}</Text>
+          <Text className="text-center text-body text-white/80">{!item.video_url ? t("watch.noVideo") : t("watch.videoLoadFailed")}</Text>
           <Button size="lg" className="w-full" onPress={() => setUrlRetry((k) => k + 1)}>
             {t("common.retry")}
           </Button>
           <Button variant="ghost" onPress={goBack}>
-            <Text className="text-[14px] text-white/50">{t("common.backArrow")}</Text>
+            <Text className="text-callout text-white/50">{t("common.backArrow")}</Text>
           </Button>
         </View>
       );

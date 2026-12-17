@@ -63,7 +63,7 @@ export default function ResetPasswordPage() {
   if (checking) {
     return (
       <View className="flex-1 items-center justify-center bg-bg">
-        <Text className="text-[14px] text-muted">{t("auth.checkingLink")}</Text>
+        <Text className="text-callout text-muted">{t("auth.checkingLink")}</Text>
       </View>
     );
   }
@@ -71,8 +71,8 @@ export default function ResetPasswordPage() {
   if (!hasSession) {
     return (
       <AuthScreen>
-        <Text className="font-display text-3xl font-semibold text-text">{t("auth.linkExpired")}</Text>
-        <Text className="mt-1.5 text-sm text-muted">
+        <Text className="font-display text-title-1 font-semibold text-text">{t("auth.linkExpired")}</Text>
+        <Text className="mt-1.5 text-callout text-muted">
           {t("auth.linkExpiredBody")}
         </Text>
         <Button className="mt-7 w-full" size="lg" onPress={() => router.replace("/auth/forgot-password")}>
@@ -84,12 +84,12 @@ export default function ResetPasswordPage() {
 
   return (
     <AuthScreen>
-      <Text className="font-display text-3xl font-semibold text-text">{t("auth.setNewPassword")}</Text>
-      <Text className="mt-1.5 text-sm text-muted">{t("auth.chooseNew")}</Text>
+      <Text className="font-display text-title-1 font-semibold text-text">{t("auth.setNewPassword")}</Text>
+      <Text className="mt-1.5 text-callout text-muted">{t("auth.chooseNew")}</Text>
 
       {done ? (
         <View className="mt-7 rounded-md border border-emerald-600/40 bg-emerald-600/10 px-4 py-3">
-          <Text className="text-[14px] text-emerald-500">{t("auth.passwordUpdated")}</Text>
+          <Text className="text-callout text-emerald-500">{t("auth.passwordUpdated")}</Text>
         </View>
       ) : (
         <View className="mt-7 gap-3">
@@ -106,7 +106,7 @@ export default function ResetPasswordPage() {
             onChangeText={setConfirmPassword}
             onSubmitEditing={handleSubmit}
           />
-          {error ? <Text className="text-[13px] text-crimson">{error}</Text> : null}
+          {error ? <Text className="text-subhead text-crimson">{error}</Text> : null}
           <Button className="w-full" size="lg" disabled={loading} onPress={handleSubmit}>
             {loading ? t("auth.updating") : t("auth.updatePassword")}
           </Button>

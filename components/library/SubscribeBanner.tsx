@@ -67,7 +67,7 @@ export function SubscribeBanner() {
         {/* Always black on the gold gradient — a themed text colour turns
             near-white in dark mode and disappears into it. */}
         <Icon as={Crown} size={22} strokeWidth={1.75} tone="#000" fillTone="rgba(0,0,0,0.12)" />
-        <Text className="flex-1 text-[16px] font-semibold tracking-tight" style={{ color: "#000" }}>
+        <Text className="flex-1 text-headline font-semibold tracking-tight" style={{ color: "#000" }}>
           {t("library.unlimitedAccess")}
         </Text>
         <View className="h-2 w-2 rounded-full bg-pink" />

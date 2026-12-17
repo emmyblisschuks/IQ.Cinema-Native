@@ -23,7 +23,7 @@ export const PasswordInput = forwardRef<RNTextInput, PasswordInputProps>(
           autoCapitalize="none"
           autoCorrect={false}
           className={clsx(
-            "h-12 w-full rounded-md border border-border bg-surface px-4 pr-11 text-[15px] text-text",
+            "h-12 w-full rounded-md border border-border bg-surface px-4 pr-11 text-body text-text",
             className
           )}
           {...props}

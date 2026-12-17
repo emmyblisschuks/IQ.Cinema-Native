@@ -111,7 +111,7 @@ export default function RewardsPage() {
       <ScrollView contentContainerClassName="px-4 pt-5 pb-10" showsVerticalScrollIndicator={false}>
         <FadeIn>
           <View className="flex-row items-center justify-between">
-            <Text className="font-display text-2xl font-semibold text-text">{t("rewards.title")}</Text>
+            <Text className="font-display text-title-2 font-semibold text-text">{t("rewards.title")}</Text>
             <NotificationBell />
           </View>
 
@@ -122,10 +122,10 @@ export default function RewardsPage() {
               <Pressable key={i} onPress={() => router.push("/wallet" as never)} className="flex-1 items-center gap-1 py-4">
                 {loading ? <Skeleton className="h-7 w-14" /> : (
                   <Pop active={col.changed} trigger={col.val}>
-                    <Text className="font-display text-[22px] font-semibold text-text" style={{ fontVariant: ["tabular-nums"] }}>{col.val.toLocaleString()}</Text>
+                    <Text className="font-display text-title-3 font-semibold text-text" style={{ fontVariant: ["tabular-nums"] }}>{col.val.toLocaleString()}</Text>
                   </Pop>
                 )}
-                <Text className="text-[12px] text-muted">{col.label}</Text>
+                <Text className="text-footnote text-muted">{col.label}</Text>
                 {i === 0 && <View className="absolute right-0 top-4 bottom-4 w-px bg-border" />}
               </Pressable>
             ))}
@@ -134,18 +134,18 @@ export default function RewardsPage() {
           <Pressable onPress={() => router.push("/points" as never)} className="mt-3 flex-row items-center justify-between rounded-lg border border-border bg-surface px-4 py-3 active:bg-surface-raised">
             <View className="flex-row items-center gap-2.5">
               <Icon as={Gem} size={17} tone="pink" />
-              <Text className="text-[14px] font-medium text-text">{t("rewards.memberPoints")}</Text>
+              <Text className="text-callout font-medium text-text">{t("rewards.memberPoints")}</Text>
               {!loading && <Text className="font-display font-semibold text-pink" style={{ fontVariant: ["tabular-nums"] }}>{state!.balances.points.toLocaleString()}</Text>}
             </View>
             <Icon as={ChevronRight} size={17} tone="muted" />
           </Pressable>
 
-          {error ? <View className="mt-3 rounded-md bg-crimson-soft px-3 py-2"><Text className="text-[13px] text-crimson">{error}</Text></View> : null}
+          {error ? <View className="mt-3 rounded-md bg-crimson-soft px-3 py-2"><Text className="text-subhead text-crimson">{error}</Text></View> : null}
 
-          {notice ? <View className="mt-3 rounded-md bg-surface-raised px-3 py-2"><Text className="text-[13px] text-text">{notice}</Text></View> : null}
+          {notice ? <View className="mt-3 rounded-md bg-surface-raised px-3 py-2"><Text className="text-subhead text-text">{notice}</Text></View> : null}
 
           <View className="mt-6">
-            <Text className="text-[13px] text-muted">{t("rewards.streak")} <Text className="font-semibold text-text">{loading ? "—" : state!.streak.current}</Text></Text>
+            <Text className="text-subhead text-muted">{t("rewards.streak")} <Text className="font-semibold text-text">{loading ? "—" : state!.streak.current}</Text></Text>
             <View className="mt-3">
               {loading ? <Skeleton className="h-24 w-full" /> : (
                 <StreakCalendar schedule={state!.streak.schedule} todayIndex={state!.streak.today_index} checkedInToday={state!.streak.checked_in_today} />
@@ -162,12 +162,12 @@ export default function RewardsPage() {
                 {checkingIn ? t("rewards.checkingIn") : t("rewards.checkIn")}
               </Button>
             ))}
-            {weeklyMax > 0 && <Text className="mt-2 text-center text-[12px] text-muted">{t("rewards.earnUpTo", { n: weeklyMax })}</Text>}
+            {weeklyMax > 0 && <Text className="mt-2 text-center text-footnote text-muted">{t("rewards.earnUpTo", { n: weeklyMax })}</Text>}
           </View>
 
           {!loading && state!.offers.length > 0 && (
             <View className="mt-7">
-              <Text className="font-display mb-2.5 text-[16px] font-semibold text-text">{t("rewards.dailyOffers")}</Text>
+              <Text className="font-display mb-2.5 text-headline font-semibold text-text">{t("rewards.dailyOffers")}</Text>
               <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerClassName="gap-3">
                 {state!.offers.map((o) => <DailyOfferCard key={o.id} offer={o} />)}
               </ScrollView>
@@ -175,7 +175,7 @@ export default function RewardsPage() {
           )}
 
           <View className="mt-7">
-            <Text className="font-display mb-2.5 text-[16px] font-semibold text-text">{t("rewards.earn")}</Text>
+            <Text className="font-display mb-2.5 text-headline font-semibold text-text">{t("rewards.earn")}</Text>
             <View className="gap-2">
               {loading ? [1,2,3].map((i) => <Skeleton key={i} className="h-[62px] w-full" />) : (
                 visibleTasks.filter((tk) => tk.kind !== "checkin_ad").map((tk) => (
@@ -188,7 +188,7 @@ export default function RewardsPage() {
           <Pressable onPress={() => router.push("/wallet" as never)} className="mt-8 flex-row items-center justify-center gap-2 overflow-hidden rounded-lg px-4 py-3 active:opacity-80">
             <BrandGradient radius={16} />
             <Icon as={Coins} size={18} tone="white" />
-            <Text className="font-display text-[15px] font-semibold text-white">{t("rewards.visitStore")}</Text>
+            <Text className="font-display text-body font-semibold text-white">{t("rewards.visitStore")}</Text>
           </Pressable>
         </FadeIn>
       </ScrollView>

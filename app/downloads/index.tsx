@@ -96,7 +96,7 @@ export default function DownloadsPage() {
               >
                 <Icon as={ArrowLeft} size={22} tone="text" />
               </Pressable>
-              <Text numberOfLines={1} className="shrink text-[21px] font-semibold leading-tight text-text">
+              <Text numberOfLines={1} className="shrink text-title-3 font-semibold leading-tight text-text">
                 {folder ? folder.title.trim() : t("downloads.title")}
               </Text>
             </View>
@@ -112,7 +112,7 @@ export default function DownloadsPage() {
               style={{ opacity: !total && !editing ? 0.3 : 1 }}
             >
               {editing ? (
-                <Text className="px-2 text-[15px] font-semibold text-pink">{t("downloads.done")}</Text>
+                <Text className="px-2 text-body font-semibold text-pink">{t("downloads.done")}</Text>
               ) : (
                 <Icon as={SquarePen} size={24} tone="text" strokeWidth={1.75} />
               )}
@@ -120,7 +120,7 @@ export default function DownloadsPage() {
           </View>
 
           {!loading && total > 0 ? (
-            <Text className="-mt-2 text-[13px] text-muted">
+            <Text className="-mt-2 text-subhead text-muted">
               {folder ? formatEpisodeCount(folder.rows.length, t) : t(folders.length === 1 ? "downloads.movie" : "downloads.movies", { n: folders.length })}
             </Text>
           ) : null}
@@ -129,7 +129,7 @@ export default function DownloadsPage() {
             <View className="mt-5 flex-row gap-3">
               {[1, 2, 3].map((i) => (
                 <View key={i} style={{ flex: 1 }}>
-                  <Skeleton className="w-full rounded-lg" style={{ aspectRatio: 3 / 4 }} />
+                  <Skeleton className="w-full rounded-lg" style={{ aspectRatio: 2 / 3 }} />
                   <Skeleton className="mt-2 h-3.5 w-4/5" />
                   <Skeleton className="mt-1.5 h-3 w-1/2" />
                 </View>
@@ -171,7 +171,7 @@ export default function DownloadsPage() {
             </View>
           ) : null}
 
-          {!loading && total > 0 ? <Text className="mt-8 pb-2 text-center text-[15px] text-muted/70">{t("downloads.theEnd")}</Text> : null}
+          {!loading && total > 0 ? <Text className="mt-8 pb-2 text-center text-body text-muted/70">{t("downloads.theEnd")}</Text> : null}
         </FadeIn>
       </ScrollView>
 
@@ -187,7 +187,7 @@ export default function DownloadsPage() {
 
       <BottomSheet open={confirmOpen} onClose={() => setConfirmOpen(false)} title={t("downloads.deleteTitle")}>
         <View className="px-5 pb-5">
-          <Text className="text-[14px] leading-relaxed text-muted">
+          <Text className="text-callout leading-relaxed text-muted">
             {t(folder ? "downloads.selectedEpisodes" : "downloads.selectedMovies", { n: selected.size, body: confirmBody })}
           </Text>
           <View className="mt-5 flex-row gap-3">

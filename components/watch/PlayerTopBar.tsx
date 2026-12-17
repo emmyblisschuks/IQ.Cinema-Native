@@ -36,14 +36,14 @@ export function PlayerTopBar({
           <ArrowLeft size={18} color="#fff" />
         </Pressable>
         <Pressable onPress={onOpenTitle} className="rounded-full bg-black/50 px-3 py-1.5">
-          <Text className="text-[13px] font-bold tracking-wide text-white">EP.{episodeNumber}</Text>
+          <Text className="text-subhead font-bold tracking-wide text-white">EP.{episodeNumber}</Text>
         </Pressable>
       </View>
 
       <View className="flex-row items-center gap-2">
         <Pressable onPress={onOpenSpeed} className="flex-row items-center gap-1.5 rounded-full bg-black/50 px-3 py-1.5">
           <Gauge size={15} color="#fff" />
-          <Text className="text-[13px] font-semibold text-white">{speed === 1 ? t("watch.speed") : `${speed}x`}</Text>
+          <Text className="text-subhead font-semibold text-white">{speed === 1 ? t("watch.speed") : `${speed}x`}</Text>
         </Pressable>
         <Pressable onPress={onOpenMore} accessibilityLabel={t("watch.moreOptions")} className="h-9 w-9 items-center justify-center rounded-full bg-black/50">
           <MoreHorizontal size={18} color="#fff" />

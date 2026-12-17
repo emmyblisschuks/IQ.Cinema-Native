@@ -56,7 +56,7 @@ export function LibraryTabs({
           <Text
             numberOfLines={1}
             className={clsx(
-              "shrink-0 text-[16px] font-extrabold uppercase tracking-wide",
+              "shrink-0 text-headline font-extrabold uppercase tracking-wide",
               value === tab ? "text-text" : "text-muted"
             )}
           >

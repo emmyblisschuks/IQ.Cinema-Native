@@ -25,7 +25,9 @@ const ThemeContext = createContext<ThemeState | undefined>(undefined);
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const system = useColorScheme();
-  const [mode, setMode] = useState<ThemeMode>("system");
+  // Dark is the default (like every premium streaming app); Light and System
+  // stay available in Settings. Same default as the web (hooks/useTheme.ts).
+  const [mode, setMode] = useState<ThemeMode>("dark");
   const [ready, setReady] = useState(false);
 
   useEffect(() => {

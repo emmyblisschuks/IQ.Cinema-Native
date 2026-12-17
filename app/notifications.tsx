@@ -45,22 +45,22 @@ export default function NotificationsPage() {
         <FadeIn>
           <View className="flex-row items-center gap-3">
             <Pressable onPress={() => router.push("/rewards" as never)} hitSlop={10}><Icon as={ArrowLeft} size={20} tone="text" /></Pressable>
-            <Text className="flex-1 font-display text-2xl font-semibold text-text">{t("notifications.title")}</Text>
+            <Text className="flex-1 font-display text-title-2 font-semibold text-text">{t("notifications.title")}</Text>
             {unread > 0 ? (
-              <Pressable onPress={readAll} hitSlop={8}><Text className="text-[13px] font-semibold text-pink">Mark all read</Text></Pressable>
+              <Pressable onPress={readAll} hitSlop={8}><Text className="text-subhead font-semibold text-pink">Mark all read</Text></Pressable>
             ) : null}
           </View>
           {items === null ? (
             <View className="mt-4 gap-2"><Skeleton className="h-16 w-full" /><Skeleton className="h-16 w-full" /></View>
           ) : items.length === 0 ? (
-            <View className="mt-16 items-center gap-2"><Icon as={Bell} size={28} tone="muted" /><Text className="text-[14px] text-muted">{t("notifications.empty")}</Text></View>
+            <View className="mt-16 items-center gap-2"><Icon as={Bell} size={28} tone="muted" /><Text className="text-callout text-muted">{t("notifications.empty")}</Text></View>
           ) : (
             <View className="mt-4 gap-2">
               {items.map((n) => (
                 <View key={n.id} className={clsx("flex-row items-start gap-3 rounded-lg border border-border px-3.5 py-3", n.read?"bg-surface":"bg-pink/5")}>
                   <Pressable onPress={() => open(n)} className="min-w-0 flex-1">
-                    <Text className="text-[14px] font-medium text-text">{n.title}</Text>
-                    {n.body?<Text className="mt-0.5 text-[12.5px] text-muted">{n.body}</Text>:null}
+                    <Text className="text-callout font-medium text-text">{n.title}</Text>
+                    {n.body?<Text className="mt-0.5 text-footnote text-muted">{n.body}</Text>:null}
                   </Pressable>
                   <Pressable onPress={() => remove(n.id)} accessibilityLabel={t("notifications.delete")} hitSlop={8}><Icon as={Trash2} size={15} tone="muted" /></Pressable>
                 </View>

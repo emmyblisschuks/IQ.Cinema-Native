@@ -28,14 +28,14 @@ export function OfflineBanner() {
     >
       <WifiOff size={16} color={colors.muted} />
       <View className="min-w-0 flex-1">
-        <Text className="text-[12.5px] font-semibold text-text">{t("offline.title")}</Text>
-        <Text className="text-[11.5px] leading-snug text-muted">{t("offline.body")}</Text>
+        <Text className="text-footnote font-semibold text-text">{t("offline.title")}</Text>
+        <Text className="text-caption leading-snug text-muted">{t("offline.body")}</Text>
       </View>
       <Pressable onPress={() => router.push("/downloads" as never)} hitSlop={6}>
-        <Text className="text-[12.5px] font-semibold text-pink">{t("offline.downloads")}</Text>
+        <Text className="text-footnote font-semibold text-pink">{t("offline.downloads")}</Text>
       </Pressable>
       <Pressable onPress={() => void recheck()} disabled={checking} hitSlop={6}>
-        <Text className="text-[12.5px] font-semibold text-muted">{checking ? t("offline.checking") : t("offline.retry")}</Text>
+        <Text className="text-footnote font-semibold text-muted">{checking ? t("offline.checking") : t("offline.retry")}</Text>
       </Pressable>
     </View>
   );

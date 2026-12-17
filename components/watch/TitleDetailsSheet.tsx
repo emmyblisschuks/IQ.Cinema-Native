@@ -82,24 +82,24 @@ export function TitleDetailsSheet({
       <View className="gap-4 px-3 pb-3 pt-1">
         <View className="flex-row gap-3">
           {posterUrl ? (
-            <View className="shrink-0 overflow-hidden rounded-md bg-surface-raised" style={{ width: 88, aspectRatio: 3 / 4 }}>
+            <View className="shrink-0 overflow-hidden rounded-md bg-surface-raised" style={{ width: 88, aspectRatio: 2 / 3 }}>
               <Image source={{ uri: posterUrl }} accessibilityLabel={title} style={{ width: 88, height: 117 }} contentFit="cover" />
             </View>
           ) : null}
           <View className="min-w-0 flex-1">
-            <Text className="font-display text-[17px] font-semibold text-text">{title}</Text>
+            <Text className="font-display text-headline font-semibold text-text">{title}</Text>
             <View className="mt-1 flex-row items-center gap-1.5">
               <Icon as={Eye} size={13} tone="muted" />
-              <Text className="text-[12px] text-muted">{formatCount(views)} views</Text>
+              <Text className="text-footnote text-muted">{formatCount(views)} views</Text>
             </View>
             {contentRating ? (
               <View className="mt-2 self-start rounded border border-border px-1.5 py-0.5">
-                <Text className="text-[11px] font-semibold text-muted">{contentRating}</Text>
+                <Text className="text-caption font-semibold text-muted">{contentRating}</Text>
               </View>
             ) : null}
           </View>
         </View>
-        {synopsis ? <Text className="text-[14px] leading-relaxed text-text/85">{synopsis}</Text> : null}
+        {synopsis ? <Text className="text-callout leading-relaxed text-text/85">{synopsis}</Text> : null}
 
         {tags === null ? (
           <View className="flex-row gap-2">
@@ -110,14 +110,14 @@ export function TitleDetailsSheet({
           <View className="flex-row flex-wrap gap-2">
             {tags.map((tag) => (
               <View key={tag} className="rounded-full bg-surface-raised px-3 py-1">
-                <Text className="text-[12px] font-medium text-muted">{genre(tag)}</Text>
+                <Text className="text-footnote font-medium text-muted">{genre(tag)}</Text>
               </View>
             ))}
           </View>
         ) : null}
 
         <View>
-          <Text className="mb-2 text-[14px] font-semibold text-text">{t("watch.moreLikeThis")}</Text>
+          <Text className="mb-2 text-callout font-semibold text-text">{t("watch.moreLikeThis")}</Text>
           {similar === null ? (
             <View className="flex-row gap-2.5">
               {[1, 2, 3].map((i) => (
@@ -143,14 +143,14 @@ export function TitleDetailsSheet({
                       <Image source={{ uri: t.poster_url }} accessibilityLabel={t.title} style={{ width: 86, height: 153 }} contentFit="cover" />
                     ) : null}
                   </View>
-                  <Text numberOfLines={1} className="mt-1 text-[11px] font-medium text-text">
+                  <Text numberOfLines={1} className="mt-1 text-caption font-medium text-text">
                     {t.title}
                   </Text>
                 </Pressable>
               ))}
             </ScrollView>
           ) : (
-            <Text className="py-2 text-[13px] text-muted">{t("watch.nothingSimilar")}</Text>
+            <Text className="py-2 text-subhead text-muted">{t("watch.nothingSimilar")}</Text>
           )}
         </View>
       </View>

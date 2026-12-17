@@ -23,7 +23,7 @@ export function HomeSkeleton() {
 
       <View className="mt-6 flex-row flex-wrap gap-2 px-4">
         {Array.from({ length: 9 }).map((_, i) => (
-          <Skeleton key={i} className="rounded-md" style={{ width: cell, aspectRatio: 9 / 16 }} />
+          <Skeleton key={i} className="rounded-lg" style={{ width: cell, aspectRatio: 2 / 3 }} />
         ))}
       </View>
     </View>

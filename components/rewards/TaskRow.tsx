@@ -31,14 +31,14 @@ export function TaskRow({ task, busy, onAction }: { task: RewardTask; busy: bool
         <Icon as={IconComp} size={18} tone={done ? "muted" : "pink"} />
       </View>
       <View className="min-w-0 flex-1">
-        <Text numberOfLines={1} className="text-[14px] font-medium text-text">
+        <Text numberOfLines={1} className="text-callout font-medium text-text">
           {tr(`rewardTask.${task.key}`, task.title)}{progress ? <Text className="text-muted"> {progress}</Text> : null}
         </Text>
         <View className="mt-0.5 flex-row items-center gap-1">
           <Icon as={Zap} size={12} tone="gold" fillTone="gold" />
-          <Text className="text-[12.5px] text-gold">+{task.reward_coins}</Text>
+          <Text className="text-footnote text-gold">+{task.reward_coins}</Text>
           {task.kind === "watch_time" && task.progress_seconds != null && task.threshold_seconds && !done ? (
-            <Text className="ml-1 text-[12.5px] text-muted">
+            <Text className="ml-1 text-footnote text-muted">
               ({Math.min(task.progress_seconds, task.threshold_seconds)}s/{task.threshold_seconds}s)
             </Text>
           ) : null}

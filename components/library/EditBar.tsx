@@ -29,7 +29,7 @@ export function EditBar({
       <View className="h-16 w-full max-w-md flex-row items-center justify-between gap-3 self-center px-4">
         <Pressable onPress={onToggleAll} className="flex-row items-center gap-2.5">
           <SelectDot selected={allSelected} variant="plain" />
-          <Text className="text-[15px] font-medium text-text">{allSelected ? t("common.deselectAll") : t("common.selectAll")}</Text>
+          <Text className="text-body font-medium text-text">{allSelected ? t("common.deselectAll") : t("common.selectAll")}</Text>
         </Pressable>
         <Button variant="danger" size="md" disabled={selectedCount === 0} onPress={onAction}>
           {`${actionLabel}${selectedCount > 0 ? ` (${selectedCount})` : ""}`}

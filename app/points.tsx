@@ -65,26 +65,26 @@ export default function PointsPage() {
         <FadeIn>
           <View className="flex-row items-center gap-3">
             <Pressable onPress={() => router.push("/rewards" as never)} accessibilityLabel={t("common.back")} hitSlop={10}><Icon as={ArrowLeft} size={20} tone="text" /></Pressable>
-            <Text className="font-display text-2xl font-semibold text-text">{t("points.title")}</Text>
+            <Text className="font-display text-title-2 font-semibold text-text">{t("points.title")}</Text>
           </View>
 
           <View className="mt-4 w-fit flex-row items-center gap-2 self-start rounded-full bg-surface-raised px-3 py-1.5">
             <Icon as={Gem} size={15} tone="pink" />
             {loading ? <Skeleton className="h-4 w-10" /> : (
-              <Pop active={ptsChanged} trigger={pts}><Text className="font-display text-[14px] font-semibold text-text" style={{ fontVariant:["tabular-nums"] }}>{pts.toLocaleString()}</Text></Pop>
+              <Pop active={ptsChanged} trigger={pts}><Text className="font-display text-callout font-semibold text-text" style={{ fontVariant:["tabular-nums"] }}>{pts.toLocaleString()}</Text></Pop>
             )}
           </View>
 
-          {error ? <View className="mt-3 rounded-md bg-crimson-soft px-3 py-2"><Text className="text-[13px] text-crimson">{error}</Text></View> : null}
+          {error ? <View className="mt-3 rounded-md bg-crimson-soft px-3 py-2"><Text className="text-subhead text-crimson">{error}</Text></View> : null}
 
           <View className="mt-6 items-center rounded-lg border border-border bg-surface px-4 py-7">
             <Pop active={crackResult !== null} style={{ alignSelf:"center" }}>
               <View className="h-20 w-20 items-center justify-center rounded-2xl bg-crimson-soft">
-                <Text className="text-4xl">{crackResult !== null ? "🎉" : "🎁"}</Text>
+                <Text className="text-display">{crackResult !== null ? "🎉" : "🎁"}</Text>
               </View>
             </Pop>
-            <Text className="font-display mt-3 text-[16px] font-semibold text-text">{crackResult !== null ? t("points.youWon", { n: crackResult }) : t("points.crackTheBox")}</Text>
-            {crackResult === null && !loading && <Text className="mt-1 text-[12.5px] text-pink">{t("points.winUpTo", { n: state.box.max })}</Text>}
+            <Text className="font-display mt-3 text-headline font-semibold text-text">{crackResult !== null ? t("points.youWon", { n: crackResult }) : t("points.crackTheBox")}</Text>
+            {crackResult === null && !loading && <Text className="mt-1 text-footnote text-pink">{t("points.winUpTo", { n: state.box.max })}</Text>}
             {!loading && state.box.vip_only && !state.vip ? (
               <Pressable onPress={() => router.push("/wallet" as never)} className="mt-4 w-full max-w-[220px]">
                 <Button className="w-full"><Icon as={Lock} size={14} tone="white" /> {t("points.vipRequired")}</Button>
@@ -97,7 +97,7 @@ export default function PointsPage() {
           </View>
 
           <View className="mt-7">
-            <Text className="font-display mb-2.5 text-[16px] font-semibold text-text">{t("points.redemption")}</Text>
+            <Text className="font-display mb-2.5 text-headline font-semibold text-text">{t("points.redemption")}</Text>
             <View className="gap-2">
               {loading ? [1,2].map((i) => <Skeleton key={i} className="h-16 w-full" />) : state.items.map((item) => {
                 const can = state.points >= item.cost_points;
@@ -105,8 +105,8 @@ export default function PointsPage() {
                   <View key={item.id} className="flex-row items-center gap-3 rounded-lg border border-border bg-surface px-3.5 py-3">
                     <View className="h-10 w-10 shrink-0 items-center justify-center rounded-full bg-pink/10"><Icon as={Gift} size={18} tone="pink" /></View>
                     <View className="min-w-0 flex-1">
-                      <Text numberOfLines={1} className="text-[14px] font-medium text-text">{item.name}</Text>
-                      <View className="mt-0.5 flex-row items-center gap-1"><Icon as={Gem} size={11} tone="pink" /><Text className="text-[12.5px] text-pink">{item.cost_points.toLocaleString()}</Text></View>
+                      <Text numberOfLines={1} className="text-callout font-medium text-text">{item.name}</Text>
+                      <View className="mt-0.5 flex-row items-center gap-1"><Icon as={Gem} size={11} tone="pink" /><Text className="text-footnote text-pink">{item.cost_points.toLocaleString()}</Text></View>
                     </View>
                     <Button size="sm" variant="secondary" disabled={!can || redeemingId === item.id} onPress={() => redeem(item)}>{redeemingId===item.id?"…":t("points.redeem")}</Button>
                   </View>
@@ -117,12 +117,12 @@ export default function PointsPage() {
 
           {!loading && state.redemptions.length > 0 ? (
             <View className="mt-7 pb-4">
-              <Text className="font-display mb-2.5 text-[16px] font-semibold text-text">{t("points.recentRedemptions")}</Text>
+              <Text className="font-display mb-2.5 text-headline font-semibold text-text">{t("points.recentRedemptions")}</Text>
               <View className="gap-1.5">
                 {state.redemptions.map((r) => (
                   <View key={r.id} className="flex-row items-center justify-between">
-                    <Text className="text-[13px] text-text">{r.item_name}</Text>
-                    <Text className="text-[13px] text-muted">-{t("points.pts", { n: r.cost_points.toLocaleString() })}</Text>
+                    <Text className="text-subhead text-text">{r.item_name}</Text>
+                    <Text className="text-subhead text-muted">-{t("points.pts", { n: r.cost_points.toLocaleString() })}</Text>
                   </View>
                 ))}
               </View>

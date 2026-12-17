@@ -54,10 +54,10 @@ export function MoreSheet({
         <View className="flex-row items-center justify-between rounded-md px-1.5 py-2.5">
           <View className="flex-row items-center gap-2.5">
             <Icon as={MonitorPlay} size={18} tone="muted" />
-            <Text className="text-[14px] font-medium text-text">{t("watch.quality")}</Text>
+            <Text className="text-callout font-medium text-text">{t("watch.quality")}</Text>
           </View>
           <View className="flex-row items-center gap-1.5">
-            <Text className="text-[13px] font-semibold text-muted">{qualityLabel(videoHeight)}</Text>
+            <Text className="text-subhead font-semibold text-muted">{qualityLabel(videoHeight)}</Text>
             <Icon as={Check} size={15} tone="pink" />
           </View>
         </View>
@@ -70,10 +70,10 @@ export function MoreSheet({
         >
           <View className="flex-row items-center gap-2.5">
             {downloading ? <ActivityIndicator size="small" color={colors.muted} /> : <Icon as={Download} size={18} tone="muted" />}
-            <Text className="text-[14px] font-medium text-text">{downloading ? t("watch.preparingDownload") : t("watch.download")}</Text>
+            <Text className="text-callout font-medium text-text">{downloading ? t("watch.preparingDownload") : t("watch.download")}</Text>
           </View>
         </Pressable>
-        {downloadError ? <Text className="px-1.5 text-[12px] text-crimson">{downloadError}</Text> : null}
+        {downloadError ? <Text className="px-1.5 text-footnote text-crimson">{downloadError}</Text> : null}
       </View>
     </BottomSheet>
   );

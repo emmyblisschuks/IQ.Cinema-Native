@@ -27,7 +27,7 @@ export function EditToggle({
       )}
     >
       {editing ? (
-        <Text className="px-2 text-[15px] font-semibold text-pink">{t("downloads.done")}</Text>
+        <Text className="px-2 text-body font-semibold text-pink">{t("downloads.done")}</Text>
       ) : (
         <Icon as={SquarePen} size={24} strokeWidth={1.75} tone="text" />
       )}

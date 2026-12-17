@@ -36,26 +36,27 @@ export function BottomNav() {
 
   return (
     <View
-      className="w-full border-t border-border bg-surface"
+      className="w-full border-t border-text/5 bg-bg"
       style={{ paddingBottom: insets.bottom }}
     >
       <View className="w-full max-w-md flex-row items-stretch justify-between self-center px-1">
         {items.map(({ href, label, icon: Icon }, i) => {
           const active = i === activeIndex;
-          const color = active ? colors.pink : colors.muted;
+          const color = active ? colors.text : colors.muted;
           return (
             <Pressable
               key={href}
               onPress={() => router.navigate(href)}
-              className="flex-1 items-center gap-0.5 rounded-md py-2"
-              accessibilityRole="button"
+              className="flex-1 items-center gap-1 pb-1.5 pt-2"
+              accessibilityRole="tab"
+              accessibilityState={{ selected: active }}
               accessibilityLabel={t(label)}
             >
               <Pop active={active}>
-                <Icon width={28} height={28} color={color} />
+                <Icon width={24} height={24} color={color} />
               </Pop>
               <Text
-                className={clsx("text-[11.5px] font-bold tracking-tight", active ? "text-pink" : "text-muted")}
+                className={clsx("text-micro font-medium", active ? "text-text" : "text-muted")}
               >
                 {t(label)}
               </Text>

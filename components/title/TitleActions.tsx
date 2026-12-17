@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Pressable, View } from "react-native";
 import { useRouter } from "expo-router";
-import { Bell, BellRing, Bookmark, ChevronRight, ListVideo, Play } from "lucide-react-native";
+import { Bell, BellRing, Check, ChevronRight, ListVideo, Play, Plus } from "lucide-react-native";
 import { createClient } from "@/lib/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/Button";
@@ -130,7 +130,7 @@ export function TitleActions({
       <View className="mt-4">
         <Button
           variant={reminded ? "secondary" : "primary"}
-          size="md"
+          size="lg"
           className="w-full"
           onPress={toggleReminder}
           accessibilityState={{ selected: reminded }}
@@ -138,32 +138,37 @@ export function TitleActions({
           {reminded ? <Icon as={BellRing} size={17} tone="pink" fillTone="pink" /> : <Icon as={Bell} size={17} />}
           {reminded ? t("title.reminderSet") : t("title.remindMe")}
         </Button>
-        {error ? <Text className="mt-2 text-[12px] text-crimson">{error}</Text> : null}
+        {error ? <Text className="mt-2 text-footnote text-crimson">{error}</Text> : null}
       </View>
     );
   }
 
   return (
     <View className="mt-4">
-      <View className="flex-row gap-2">
+      <View className="flex-row gap-2.5">
+        {/* Disabled (not a silent no-op) when there's nothing to play yet. */}
         <Button
+          variant="inverse"
+          size="lg"
           className="flex-1"
+          disabled={!firstEpisodeId}
           onPress={() => {
             if (firstEpisodeId) router.push(`/watch/${firstEpisodeId}` as never);
           }}
         >
-          <Icon as={Play} size={16} tone="white" fillTone="white" />
+          <Icon as={Play} size={17} fillTone="bg" />
           {t("title.watchNow")}
         </Button>
         <Button
           variant="secondary"
           size="icon"
+          className="h-12 w-12"
           accessibilityLabel={following ? t("title.unfollow") : t("title.follow")}
           accessibilityState={{ selected: following }}
           onPress={toggleFollow}
         >
           <Pop active trigger={following}>
-            <Icon as={Bookmark} size={17} tone={following ? "pink" : "text"} fillTone={following ? "pink" : undefined} />
+            <Icon as={following ? Check : Plus} size={19} tone="text" />
           </Pop>
         </Button>
       </View>
@@ -175,19 +180,19 @@ export function TitleActions({
             setTrayLoaded(true);
             setTrayOpen(true);
           }}
-          className="mt-3 flex-row items-center justify-between rounded-md border border-border bg-surface px-4 py-3 active:bg-surface-raised"
+          className="mt-3 flex-row items-center justify-between rounded-lg bg-text/5 px-4 py-3.5 active:bg-text/10"
         >
           <View className="flex-row items-center gap-2.5">
             <Icon as={ListVideo} size={18} tone="muted" />
-            <Text className="text-[14px] font-medium text-text">{t("title.episodes")}</Text>
+            <Text className="text-callout font-medium text-text">{t("title.episodes")}</Text>
           </View>
           <Icon as={ChevronRight} size={18} tone="muted" />
         </Pressable>
       ) : (
-        <Text className="mt-3 text-sm text-muted">{t("title.noEpisodes")}</Text>
+        <Text className="mt-3 text-callout text-muted">{t("title.noEpisodes")}</Text>
       )}
 
-      {error ? <Text className="mt-2 text-[12px] text-crimson">{error}</Text> : null}
+      {error ? <Text className="mt-2 text-footnote text-crimson">{error}</Text> : null}
 
       <EpisodeTray
         open={trayOpen}

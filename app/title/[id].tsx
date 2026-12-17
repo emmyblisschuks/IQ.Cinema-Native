@@ -1,7 +1,7 @@
 // app/title/[id].tsx
 
 import { useEffect, useState } from "react";
-import { ScrollView, View } from "react-native";
+import { ScrollView, View, useWindowDimensions } from "react-native";
 import { Image } from "expo-image";
 import { LinearGradient } from "expo-linear-gradient";
 import { useLocalSearchParams, useRouter } from "expo-router";
@@ -86,6 +86,7 @@ export default function TitlePage() {
   const router = useRouter();
   const { t } = useI18n();
   const { colors, tokens } = useTheme();
+  const { height } = useWindowDimensions();
   const [data, setData] = useState<Loaded | null>(null);
   const [state, setState] = useState<"loading" | "missing" | "ready">("loading");
 
@@ -114,8 +115,8 @@ export default function TitlePage() {
   if (state === "missing") {
     return (
       <View className="flex-1 items-center justify-center bg-bg px-6">
-        <Text className="font-display text-lg text-text">{t("title.notFound")}</Text>
-        <Text className="mt-1.5 text-center text-sm text-muted">{t("common.notFoundHint")}</Text>
+        <Text className="font-display text-headline text-text">{t("title.notFound")}</Text>
+        <Text className="mt-1.5 text-center text-callout text-muted">{t("common.notFoundHint")}</Text>
       </View>
     );
   }
@@ -123,7 +124,7 @@ export default function TitlePage() {
   if (state !== "ready" || !data) {
     return (
       <View className="flex-1 bg-bg">
-        <Skeleton className="w-full rounded-none" style={{ aspectRatio: 9 / 16 }} />
+        <Skeleton className="w-full rounded-none" style={{ aspectRatio: 4 / 5, maxHeight: "62%" }} />
       </View>
     );
   }
@@ -136,7 +137,10 @@ export default function TitlePage() {
   return (
     <ScrollView className="flex-1 bg-bg" showsVerticalScrollIndicator={false}>
       <FadeIn>
-        <View className="relative w-full" style={{ aspectRatio: 9 / 16 }}>
+        {/* Artwork capped well under a screen so the title and Play are
+            visible without scrolling (a full 9:16 poster pushed them below
+            the fold). The details block overlaps the artwork's fade. */}
+        <View className="relative w-full" style={{ aspectRatio: 4 / 5, maxHeight: height * 0.62 }}>
           {cover ? (
             <Image
               source={{ uri: cover }}
@@ -149,31 +153,32 @@ export default function TitlePage() {
           {/* from-bg via-transparent to-black/30 (bottom → top) */}
           <LinearGradient
             pointerEvents="none"
-            colors={[colors.bg, rgba(tokens["--bg"], 0), "rgba(0,0,0,0.3)"]}
-            locations={[0, 0.5, 1]}
+            colors={[colors.bg, rgba(tokens["--bg"], 0.2), "rgba(0,0,0,0.4)"]}
+            locations={[0, 0.55, 1]}
             start={{ x: 0, y: 1 }}
             end={{ x: 0, y: 0 }}
             style={{ position: "absolute", left: 0, right: 0, top: 0, bottom: 0 }}
           />
         </View>
 
-        {/* Sits below the poster, not over it — the poster's own gradient
-            already fades into the page. */}
-        <View className="px-4 pb-8 pt-6">
-          <Text className="font-display text-[22px] font-semibold leading-tight text-text">{title.title}</Text>
-          {title.credit_name ? <Text className="mt-1 text-[14px] font-medium text-pink">{title.credit_name}</Text> : null}
-          <Text className="mt-1 text-[13px] text-muted">
-            {title.content_rating} ·{" "}
-            {title.status === "coming_soon"
-              ? t("title.comingSoon")
-              : kindOf(title.content_type).multi
-                ? formatEpisodeCount(episodes.length, t)
-                : t(kindOf(title.content_type).nameKey)}
-          </Text>
-
-          {title.synopsis ? (
-            <Text className="mt-3 text-[14px] leading-relaxed text-text/85">{title.synopsis}</Text>
-          ) : null}
+        <View className="-mt-20 px-4 pb-10">
+          <Text className="font-display text-title-1 font-semibold text-text">{title.title}</Text>
+          {title.credit_name ? <Text className="mt-1.5 text-body font-medium text-muted">{title.credit_name}</Text> : null}
+          <View className="mt-2 flex-row flex-wrap items-center gap-2">
+            {/* A missing rating used to leave a dangling "· " at the start. */}
+            {title.content_rating ? (
+              <View className="rounded-sm border border-text/20 px-1.5">
+                <Text className="text-caption font-semibold text-text/80">{title.content_rating}</Text>
+              </View>
+            ) : null}
+            <Text className="text-subhead text-muted">
+              {title.status === "coming_soon"
+                ? t("title.comingSoon")
+                : kindOf(title.content_type).multi
+                  ? formatEpisodeCount(episodes.length, t)
+                  : t(kindOf(title.content_type).nameKey)}
+            </Text>
+          </View>
 
           <TitleActions
             titleId={title.id}
@@ -183,6 +188,10 @@ export default function TitlePage() {
             freeCount={freeCount}
             defaultCost={defaultCost}
           />
+
+          {title.synopsis ? (
+            <Text className="mt-5 text-callout leading-relaxed text-text/75">{title.synopsis}</Text>
+          ) : null}
         </View>
       </FadeIn>
     </ScrollView>

@@ -38,7 +38,7 @@ export function HistoryRow({
         accessibilityLabel={editing ? `${selected ? t("common.deselect") : t("common.select")} ${item.title.trim()}` : undefined}
         className="min-w-0 flex-1 flex-row gap-3.5"
       >
-        <View className="relative shrink-0 overflow-hidden rounded-lg bg-surface-raised" style={{ width: 88, aspectRatio: 3 / 4 }}>
+        <View className="relative shrink-0 overflow-hidden rounded-lg bg-surface-raised" style={{ width: 88, aspectRatio: 2 / 3 }}>
           {item.poster_url ? (
             <Image
               source={{ uri: item.poster_url }}
@@ -48,26 +48,26 @@ export function HistoryRow({
             />
           ) : (
             <View className="h-full items-center justify-center">
-              <Text className="text-[10px] text-muted">{t("common.poster.none")}</Text>
+              <Text className="text-micro text-muted">{t("common.poster.none")}</Text>
             </View>
           )}
           {item.is_following ? (
             <CornerBadge style={{ left: 0, top: 0, borderBottomRightRadius: 16 }}>
-              <Text className="px-2 py-1 text-[11px] font-bold leading-none text-white">{t("library.following")}</Text>
+              <Text className="px-2 py-1 text-caption font-bold leading-none text-white">{t("library.following")}</Text>
             </CornerBadge>
           ) : null}
         </View>
 
         <View className="min-w-0 flex-1 py-1">
-          <Text numberOfLines={2} className="text-[17px] font-semibold leading-snug text-text">
+          <Text numberOfLines={2} className="text-headline font-semibold leading-snug text-text">
             {item.title.trim()}
           </Text>
-          <Text className="mt-1 text-[13.5px] text-muted">{progressLabel(item)}</Text>
+          <Text className="mt-1 text-subhead text-muted">{progressLabel(item)}</Text>
           {item.tags.length > 0 ? (
             <View className="mt-2.5 flex-row flex-wrap gap-1.5">
               {item.tags.slice(0, 2).map((tag) => (
                 <View key={tag} className="rounded-md bg-surface-raised px-2 py-1">
-                  <Text className="text-[12px] font-medium text-muted">{tag}</Text>
+                  <Text className="text-footnote font-medium text-muted">{tag}</Text>
                 </View>
               ))}
             </View>

@@ -43,8 +43,8 @@ export default function ForgotPasswordPage() {
 
   return (
     <AuthScreen>
-      <Text className="font-display text-3xl font-semibold text-text">{t("auth.resetYourPassword")}</Text>
-      <Text className="mt-1.5 text-sm text-muted">
+      <Text className="font-display text-title-1 font-semibold text-text">{t("auth.resetYourPassword")}</Text>
+      <Text className="mt-1.5 text-callout text-muted">
         {sent ? t("auth.checkInbox") : t("auth.enterEmailForReset")}
       </Text>
 
@@ -60,14 +60,14 @@ export default function ForgotPasswordPage() {
             onChangeText={setEmail}
             onSubmitEditing={handleSubmit}
           />
-          {error ? <Text className="text-[13px] text-crimson">{error}</Text> : null}
+          {error ? <Text className="text-subhead text-crimson">{error}</Text> : null}
           <Button className="w-full" size="lg" disabled={loading} onPress={handleSubmit}>
             {loading ? t("auth.sending") : t("auth.sendResetLink")}
           </Button>
         </View>
       ) : (
         <View className="mt-7 rounded-md border border-border bg-surface px-4 py-3">
-          <Text className="text-[14px] text-text">
+          <Text className="text-callout text-text">
             {t("auth.sentToPrefix")} <Text className="font-medium">{email}</Text>. {t("auth.didntGetIt")}{" "}
             <Text onPress={() => setSent(false)} className="font-medium underline">
               {t("auth.tryAgain")}
@@ -77,7 +77,7 @@ export default function ForgotPasswordPage() {
         </View>
       )}
 
-      <Text className="mt-5 text-center text-sm text-muted">
+      <Text className="mt-5 text-center text-callout text-muted">
         <TextLink href="/auth/login" className="font-medium text-text underline">
           {t("auth.backToSignIn")}
         </TextLink>

@@ -32,7 +32,7 @@ export function TitleCard({ title, size = "md" }: { title: TitleCardData; size?:
     <Pressable onPress={() => router.push(href as never)} className="shrink-0" style={{ width }}>
       {({ pressed }) => (
         <View>
-          <View className="relative overflow-hidden rounded-md bg-surface-raised" style={{ aspectRatio: 9 / 16 }}>
+          <View className="relative overflow-hidden rounded-lg bg-surface-raised" style={{ aspectRatio: 2 / 3 }}>
             {title.poster_url ? (
               <Image
                 source={{ uri: title.poster_url }}
@@ -49,13 +49,13 @@ export function TitleCard({ title, size = "md" }: { title: TitleCardData; size?:
               />
             ) : (
               <View className="h-full items-center justify-center">
-                <Text className="text-xs text-muted">{t("common.poster.none")}</Text>
+                <Text className="text-footnote text-muted">{t("common.poster.none")}</Text>
               </View>
             )}
 
             {title.is_exclusive ? (
               <View className="absolute left-1.5 top-1.5 rounded-sm bg-crimson px-1.5 py-0.5">
-                <Text className="text-[10px] font-semibold text-white">{t("title.exclusive")}</Text>
+                <Text className="text-micro font-semibold text-white">{t("title.exclusive")}</Text>
               </View>
             ) : null}
 
@@ -63,15 +63,15 @@ export function TitleCard({ title, size = "md" }: { title: TitleCardData; size?:
               <Scrim from={0.8} via={0.4} style={{ top: 0 }} />
               <View className="flex-row items-center gap-1 px-1.5 pb-1.5 pt-4">
                 <Icon as={Flame} size={11} tone="pink" fillTone="pink" />
-                <Text className="text-[11px] text-white/90">{formatCount(title.total_unique_views)}</Text>
+                <Text className="text-caption text-white/90">{formatCount(title.total_unique_views)}</Text>
               </View>
             </View>
           </View>
 
-          <Text numberOfLines={2} className="mt-1.5 text-[13px] font-medium leading-tight text-text">
+          <Text numberOfLines={2} className="mt-1.5 text-subhead font-medium leading-tight text-text">
             {title.title}
           </Text>
-          {title.genre_label ? <Text className="mt-0.5 text-[11px] text-muted">{title.genre_label}</Text> : null}
+          {title.genre_label ? <Text className="mt-0.5 text-caption text-muted">{title.genre_label}</Text> : null}
         </View>
       )}
     </Pressable>

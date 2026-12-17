@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/theme";
 import { useEffect, useRef, useState } from "react";
 import { View } from "react-native";
 import Svg, { Circle } from "react-native-svg";
@@ -59,7 +60,7 @@ export function AdWatchSheet({ open, taskKey, onClose, onCredited }: {
     <BottomSheet open={open} onClose={onClose} title={ad?.title ?? t("ads.watchToEarn")}>
       <View className="items-center gap-4 px-5 py-6">
         {phase === "error" ? (
-          <><Text className="text-[14px] text-crimson">{error}</Text><Button variant="secondary" size="sm" onPress={onClose}>{t("common.close")}</Button></>
+          <><Text className="text-callout text-crimson">{error}</Text><Button variant="secondary" size="sm" onPress={onClose}>{t("common.close")}</Button></>
         ) : phase === "done" ? (
           <>
             <Pop active style={{ alignSelf:"center" }}>
@@ -67,20 +68,20 @@ export function AdWatchSheet({ open, taskKey, onClose, onCredited }: {
                 <Icon as={Zap} size={28} tone="gold" fillTone="gold" />
               </View>
             </Pop>
-            <Text className="font-display text-lg font-semibold text-text">+{credited} reward coins</Text>
+            <Text className="font-display text-headline font-semibold text-text">+{credited} reward coins</Text>
             <Button size="sm" onPress={onClose}>{t("ads.nice")}</Button>
           </>
         ) : (
           <>
             <View className="relative h-16 w-16 items-center justify-center">
               <Svg width={64} height={64} style={{ transform: [{ rotate: "-90deg" }] }}>
-                <Circle cx={32} cy={32} r={R} fill="none" strokeWidth={5} stroke="rgb(41,44,52)" />
-                <Circle cx={32} cy={32} r={R} fill="none" strokeWidth={5} strokeLinecap="round" stroke="rgb(255,42,105)"
+                <Circle cx={32} cy={32} r={R} fill="none" strokeWidth={5} stroke={BRAND.track} />
+                <Circle cx={32} cy={32} r={R} fill="none" strokeWidth={5} strokeLinecap="round" stroke={BRAND.accent}
                   strokeDasharray={`${CIRC}`} strokeDashoffset={dash} />
               </Svg>
-              <Text className="absolute font-display text-[15px] font-semibold text-text">{phase === "loading" ? "" : remaining}</Text>
+              <Text className="absolute font-display text-body font-semibold text-text">{phase === "loading" ? "" : remaining}</Text>
             </View>
-            <Text className="text-[13px] text-muted">{phase === "loading" ? t("common.loading") : t("ads.stay")}</Text>
+            <Text className="text-subhead text-muted">{phase === "loading" ? t("common.loading") : t("ads.stay")}</Text>
           </>
         )}
       </View>

@@ -116,8 +116,8 @@ export default function WatchPage() {
   if (state.status === "missing") {
     return (
       <View className="flex-1 items-center justify-center bg-black px-6">
-        <Text className="font-display text-lg text-white">{t("watch.notFound")}</Text>
-        <Text className="mt-1.5 text-center text-sm text-white/60">{t("common.notFoundHint")}</Text>
+        <Text className="font-display text-headline text-white">{t("watch.notFound")}</Text>
+        <Text className="mt-1.5 text-center text-callout text-white/60">{t("common.notFoundHint")}</Text>
       </View>
     );
   }
@@ -125,8 +125,8 @@ export default function WatchPage() {
   if (state.status === "error") {
     return (
       <View className="flex-1 items-center justify-center gap-4 bg-black px-6">
-        <Text className="font-display text-lg text-white">{t("watch.loadFailed")}</Text>
-        <Text className="text-center text-sm text-white/60">{t("foryou.checkConnection")}</Text>
+        <Text className="font-display text-headline text-white">{t("watch.loadFailed")}</Text>
+        <Text className="text-center text-callout text-white/60">{t("foryou.checkConnection")}</Text>
         <Button onPress={() => setAttempt((n) => n + 1)}>{t("common.retry")}</Button>
       </View>
     );

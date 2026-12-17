@@ -50,8 +50,8 @@ export default function LoginPage() {
 
   return (
     <AuthScreen>
-      <Text className="font-display text-3xl font-semibold text-text">{t("auth.welcomeBack")}</Text>
-      <Text className="mt-1.5 text-sm text-muted">{t("auth.signInToKeepWatching")}</Text>
+      <Text className="font-display text-title-1 font-semibold text-text">{t("auth.welcomeBack")}</Text>
+      <Text className="mt-1.5 text-callout text-muted">{t("auth.signInToKeepWatching")}</Text>
 
       <View className="mt-7 gap-3">
         <Input
@@ -71,17 +71,17 @@ export default function LoginPage() {
           onSubmitEditing={handleSubmit}
         />
         <View className="items-end">
-          <TextLink href="/auth/forgot-password" className="text-[13px] font-medium text-muted underline">
+          <TextLink href="/auth/forgot-password" className="text-subhead font-medium text-muted underline">
             {t("auth.forgotPassword")}
           </TextLink>
         </View>
-        {error ? <Text className="text-[13px] text-crimson">{error}</Text> : null}
+        {error ? <Text className="text-subhead text-crimson">{error}</Text> : null}
         <Button className="w-full" size="lg" disabled={loading} onPress={handleSubmit}>
           {loading ? t("auth.signingIn") : t("auth.signInButton")}
         </Button>
       </View>
 
-      <Text className="mt-5 text-center text-sm text-muted">
+      <Text className="mt-5 text-center text-callout text-muted">
         {t("auth.newHere")}{" "}
         <TextLink href="/auth/signup" className="font-medium text-text underline">
           {t("auth.createAnAccount")}

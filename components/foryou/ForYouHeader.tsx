@@ -77,7 +77,7 @@ export function ForYouHeader({
                   }}
                 >
                   <Text
-                    className="text-[15px] font-extrabold uppercase tracking-wide"
+                    className="text-body font-extrabold uppercase tracking-wide"
                     style={{ color: tab === key ? fg : fgDim }}
                   >
                     {t(labelKey)}

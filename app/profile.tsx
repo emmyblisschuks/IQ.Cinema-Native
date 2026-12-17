@@ -1,5 +1,6 @@
 // app/profile.tsx
 
+import { BRAND } from "@/lib/theme";
 import { useEffect, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -18,6 +19,7 @@ import { Button } from "@/components/ui/Button";
 import { FadeIn } from "@/components/ui/FadeIn";
 import { Text } from "@/components/ui/Text";
 import { Icon } from "@/components/ui/Icon";
+import { Skeleton } from "@/components/ui/Skeleton";
 import type { LucideIcon } from "lucide-react-native";
 
 const MIME_EXT: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
@@ -30,7 +32,7 @@ function NavRow({ icon, label, onPress, first }: { icon: LucideIcon; label: stri
     >
       <View className="flex-row items-center gap-2.5">
         <Icon as={icon} size={17} tone="muted" />
-        <Text className="text-[14px] text-text">{label}</Text>
+        <Text className="text-callout text-text">{label}</Text>
       </View>
       <Icon as={ChevronRight} size={16} tone="muted" />
     </Pressable>
@@ -50,8 +52,8 @@ function Stat({ icon, tone, value, label, onPress }: { icon: LucideIcon; tone: s
   return (
     <Pressable onPress={onPress} className="flex-1 items-center gap-1">
       <Icon as={icon} size={16} tone={tone} />
-      <Text className="font-display text-[16px] font-semibold text-text">{value}</Text>
-      <Text className="text-[11px] text-muted">{label}</Text>
+      <Text className="font-display text-headline font-semibold text-text">{value}</Text>
+      <Text className="text-caption text-muted">{label}</Text>
     </Pressable>
   );
 }
@@ -184,14 +186,31 @@ export default function ProfilePage() {
     router.replace("/");
   }
 
-  if (loading) return null;
+  // A blank screen while auth resolves read as "broken"; show the layout.
+  if (loading) {
+    return (
+      <SafeAreaView edges={["top"]} className="flex-1 bg-bg">
+        <View className="px-4 pt-5">
+          <View className="flex-row items-center gap-3">
+            <Skeleton className="h-14 w-14 rounded-full" />
+            <View className="gap-2">
+              <Skeleton className="h-4 w-32" />
+              <Skeleton className="h-3 w-20" />
+            </View>
+          </View>
+          <Skeleton className="mt-5 h-[76px] w-full rounded-lg" />
+          <Skeleton className="mt-4 h-64 w-full rounded-lg" />
+        </View>
+      </SafeAreaView>
+    );
+  }
 
   if (!user) {
     return (
       <SafeAreaView edges={["top"]} className="flex-1 bg-bg">
         <FadeIn style={{ flex: 1, alignItems: "center", justifyContent: "center", paddingHorizontal: 24 }}>
-          <Text className="font-display text-center text-lg text-text">{t("profile.guestTitle")}</Text>
-          <Text className="mt-1 text-center text-sm text-muted">{t("profile.guestBody")}</Text>
+          <Text className="font-display text-center text-headline text-text">{t("profile.guestTitle")}</Text>
+          <Text className="mt-1 text-center text-callout text-muted">{t("profile.guestBody")}</Text>
           <Button className="mt-4" onPress={() => router.push("/auth/login")}>
             {t("profile.signIn")}
           </Button>
@@ -237,7 +256,7 @@ export default function ProfilePage() {
                 {avatarUrl ? (
                   <Image source={{ uri: avatarUrl }} style={{ width: 56, height: 56 }} contentFit="cover" />
                 ) : (
-                  <Text className="font-display text-lg font-semibold text-text">
+                  <Text className="font-display text-headline font-semibold text-text">
                     {(profile?.display_name ?? "U")[0]?.toUpperCase()}
                   </Text>
                 )}
@@ -251,10 +270,10 @@ export default function ProfilePage() {
               </View>
             </View>
             <View className="min-w-0 flex-1">
-              <Text className="text-[16px] font-semibold text-text">{profile?.display_name ?? "—"}</Text>
-              <Text className="text-[13px] text-muted">@{profile?.username}</Text>
-              {avatarUploading ? <Text className="mt-0.5 text-[11px] text-muted">{t("profile.uploading")}</Text> : null}
-              {avatarError ? <Text className="mt-0.5 text-[11px] text-crimson">{avatarError}</Text> : null}
+              <Text className="text-headline font-semibold text-text">{profile?.display_name ?? "—"}</Text>
+              <Text className="text-subhead text-muted">@{profile?.username}</Text>
+              {avatarUploading ? <Text className="mt-0.5 text-caption text-muted">{t("profile.uploading")}</Text> : null}
+              {avatarError ? <Text className="mt-0.5 text-caption text-crimson">{avatarError}</Text> : null}
             </View>
           </View>
           <NotificationBell />
@@ -269,15 +288,15 @@ export default function ProfilePage() {
               <BrandGradient radius={12} />
               <View className="flex-row items-center gap-1.5">
                 <Crown size={16} color="#fff" fill="rgba(255,255,255,0.25)" />
-                <Text className="flex-1 text-[14.5px] font-semibold" style={{ color: "#fff" }}>{t("profile.vipTitle")}</Text>
+                <Text className="flex-1 text-callout font-semibold" style={{ color: "#fff" }}>{t("profile.vipTitle")}</Text>
               </View>
               <View className="mt-2.5 flex-row flex-wrap items-center gap-x-4 gap-y-1">
-                <Text className="text-[11.5px]" style={{ color: "rgba(255,255,255,0.85)" }}>{t("profile.vipFree")}</Text>
-                <Text className="text-[11.5px]" style={{ color: "rgba(255,255,255,0.85)" }}>{t("profile.vipAdFree")}</Text>
-                <Text className="text-[11.5px]" style={{ color: "rgba(255,255,255,0.85)" }}>{t("profile.vipDownloads")}</Text>
+                <Text className="text-caption" style={{ color: "rgba(255,255,255,0.85)" }}>{t("profile.vipFree")}</Text>
+                <Text className="text-caption" style={{ color: "rgba(255,255,255,0.85)" }}>{t("profile.vipAdFree")}</Text>
+                <Text className="text-caption" style={{ color: "rgba(255,255,255,0.85)" }}>{t("profile.vipDownloads")}</Text>
               </View>
               <View className="mt-3 h-9 items-center justify-center rounded-md" style={{ backgroundColor: "#fff" }}>
-                <Text className="text-[13.5px] font-semibold" style={{ color: "rgb(150,45,40)" }}>{t("profile.activate")}</Text>
+                <Text className="text-subhead font-semibold" style={{ color: BRAND.accentDeep }}>{t("profile.activate")}</Text>
               </View>
             </Pressable>
           ) : null}
@@ -299,9 +318,13 @@ export default function ProfilePage() {
                 {history.poster_url ? <Image source={{ uri: history.poster_url }} style={{ width: 44, height: 64 }} contentFit="cover" /> : null}
               </View>
               <View className="min-w-0 flex-1">
-                <Text numberOfLines={1} className="text-[14px] font-medium text-text">{history.title}</Text>
-                <Text className="mt-0.5 text-[12px] text-muted">
-                  EP.{history.episode_number}/EP.{history.total_episodes || history.episode_number}
+                <Text className="text-caption font-semibold uppercase tracking-widest text-muted">{t("profile.continueWatching")}</Text>
+                <Text numberOfLines={1} className="mt-1 text-callout font-semibold text-text">{history.title}</Text>
+                <Text className="mt-0.5 text-footnote text-muted">
+                  {t("profile.episodeOf", {
+                    n: history.episode_number,
+                    total: history.total_episodes || history.episode_number,
+                  })}
                 </Text>
               </View>
             </Pressable>

@@ -122,7 +122,7 @@ export function BottomSheet({
         >
           <View {...pan.panHandlers} className="items-center pb-1 pt-2.5">
             <View className="h-1 w-9 rounded-full bg-border" />
-            {title ? <Text className="mt-2 pb-1 text-[15px] font-semibold text-text">{title}</Text> : null}
+            {title ? <Text className="mt-2 pb-1 text-body font-semibold text-text">{title}</Text> : null}
           </View>
           <ScrollView style={{ maxHeight: screenH * 0.7 }} contentContainerClassName="px-1 pb-2" bounces={false}>
             {children}

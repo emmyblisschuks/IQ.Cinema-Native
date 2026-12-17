@@ -12,8 +12,8 @@ export default function SearchPage() {
   return (
     <SafeAreaView edges={["top"]} className="flex-1 bg-bg">
       <ScrollView contentContainerClassName="px-4 pb-24 pt-6">
-        <Text className="font-display text-2xl font-semibold text-text">{q ? t("search.resultsFor", { q }) : t("search.title")}</Text>
-        <Text className="mt-2 text-sm text-muted">{t("search.comingSoon")}</Text>
+        <Text className="font-display text-title-2 font-semibold text-text">{q ? t("search.resultsFor", { q }) : t("search.title")}</Text>
+        <Text className="mt-2 text-callout text-muted">{t("search.comingSoon")}</Text>
       </ScrollView>
     </SafeAreaView>
   );

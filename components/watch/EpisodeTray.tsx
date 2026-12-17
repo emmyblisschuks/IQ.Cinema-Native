@@ -84,21 +84,21 @@ export function EpisodeTray({
               )}
               <Text
                 className={clsx(
-                  "text-[13px] font-semibold",
+                  "text-subhead font-semibold",
                   isCurrent ? "text-white" : isUnlocked ? "text-text" : "text-muted"
                 )}
               >
                 {ep.episode_number}
               </Text>
               {!isUnlocked && !isCurrent ? (
-                <Text className="text-[9px] font-normal text-muted">{cost}c</Text>
+                <Text className="text-micro font-normal text-muted">{cost}c</Text>
               ) : null}
             </Pressable>
           );
         })}
 
         {!episodes.length && (
-          <Text className="w-full py-6 text-center text-sm text-muted">{t("title.noEpisodes")}</Text>
+          <Text className="w-full py-6 text-center text-callout text-muted">{t("title.noEpisodes")}</Text>
         )}
       </View>
     </BottomSheet>

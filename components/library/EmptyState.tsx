@@ -43,7 +43,7 @@ export function EmptyState({
     <FadeIn>
       <View className="items-center px-8 pt-16">
         <Cup />
-        <Text className="mt-6 max-w-[16rem] text-center text-[17px] leading-snug text-muted">{message}</Text>
+        <Text className="mt-6 max-w-[16rem] text-center text-headline leading-snug text-muted">{message}</Text>
         <Button size="lg" className="mt-6" style={{ minWidth: 208 }} onPress={() => router.push(href as never)}>
           {actionLabel}
         </Button>

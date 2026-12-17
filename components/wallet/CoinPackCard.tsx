@@ -1,3 +1,4 @@
+import { BRAND } from "@/lib/theme";
 import { Pressable, View } from "react-native";
 import { LinearGradient } from "expo-linear-gradient";
 import { Zap } from "lucide-react-native";
@@ -33,18 +34,18 @@ export function CoinPackCard({
     >
       {bonusPct > 0 ? (
         <View className="absolute right-0 top-0 overflow-hidden rounded-bl-md">
-          <LinearGradient colors={["#ff2a69", "#962d28"]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={{ flexDirection: "row", alignItems: "center", gap: 2, paddingHorizontal: 8, paddingVertical: 2 }}>
-            <Text className="text-[10px] font-bold text-white">{bonusPct}%</Text>
+          <LinearGradient colors={[BRAND.accent, BRAND.accentDeep]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={{ flexDirection: "row", alignItems: "center", gap: 2, paddingHorizontal: 8, paddingVertical: 2 }}>
+            <Text className="text-micro font-bold text-white">{bonusPct}%</Text>
             <Zap size={9} color="#fff" fill="#fff" />
           </LinearGradient>
         </View>
       ) : null}
       <View className="flex-row items-center gap-1.5">
         <Icon as={Zap} size={16} tone="gold" fillTone="gold" />
-        <Text className="font-display text-[17px] font-semibold text-text">{pack.coins}</Text>
-        {pack.bonus_coins > 0 ? <Text className="text-[13px] font-medium text-gold">+{pack.bonus_coins}</Text> : null}
+        <Text className="font-display text-headline font-semibold text-text">{pack.coins}</Text>
+        {pack.bonus_coins > 0 ? <Text className="text-subhead font-medium text-gold">+{pack.bonus_coins}</Text> : null}
       </View>
-      <Text className="mt-1.5 text-[13px] font-semibold text-text">{`₦${pack.price_naira.toLocaleString()}`}</Text>
+      <Text className="mt-1.5 text-subhead font-semibold text-text">{`₦${pack.price_naira.toLocaleString()}`}</Text>
     </Pressable>
   );
 }
