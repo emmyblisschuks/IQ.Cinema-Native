@@ -5,13 +5,13 @@
 // action rail, comments, episode tray and title details — same data
 // (get_for_you_feed_v2) and behaviour as the web feed.
 
-import { BRAND } from "@/lib/theme";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, Pressable, View, type LayoutChangeEvent } from "react-native";
 import { Image } from "expo-image";
-import { LinearGradient } from "expo-linear-gradient";
 import { useLocalSearchParams, usePathname, useRouter } from "expo-router";
-import { ChevronRight, Flame, Play } from "lucide-react-native";
+import { ChevronRight, Flame } from "lucide-react-native";
+import { PlayGlyph } from "@/components/watch/PlayerIcons";
+import { Button } from "@/components/ui/Button";
 import { createClient } from "@/lib/supabase/client";
 import { storyboardPublicUrl } from "@/lib/storyboard";
 import { reportPlay } from "@/lib/reportPlay";
@@ -434,7 +434,10 @@ export function ForYouFeed() {
   function renderSlide(item: PromoItem, { active: isCurrent }: { active: boolean }) {
     const isActive = isCurrent && focused && !showSearch;
     const eng = engagement[item.episode_id];
-    const epLabel = item.total_episodes > 0 ? `EP.${Math.max(item.episode_number, 1)}/EP.${item.total_episodes}` : null;
+    const epLabel =
+      item.total_episodes > 0
+        ? t("profile.episodeOf", { n: Math.max(item.episode_number, 1), total: item.total_episodes })
+        : null;
     const art = item.thumbnail_url ?? item.poster_url;
 
     return (
@@ -459,16 +462,19 @@ export function ForYouFeed() {
                 {tab === "trending" && item.feed_rank ? (
                   <View className="flex-row items-center gap-1 self-start rounded-full bg-pink px-2.5 py-1">
                     <Flame size={12} color="#fff" fill="#fff" />
-                    <Text className="text-caption font-bold text-white">
-                      #{item.feed_rank} Trending
+                    <Text className="text-caption font-semibold text-white">
+                      {t("foryou.trendingRank", { n: item.feed_rank })}
                       {(item.recent_views ?? 0) > 0 ? (
-                        <Text className="font-medium text-white/85"> · {formatCount(item.recent_views ?? 0)} this week</Text>
+                        <Text className="font-medium text-white/85">
+                          {" · "}
+                          {t("foryou.thisWeek", { n: formatCount(item.recent_views ?? 0) })}
+                        </Text>
                       ) : null}
                     </Text>
                   </View>
                 ) : item.is_new ? (
-                  <View className="self-start rounded-[4px] bg-pink px-2 py-[3px]">
-                    <Text className="text-micro font-extrabold uppercase text-white" style={{ letterSpacing: 1 }}>
+                  <View className="self-start rounded-full bg-pink px-2.5 py-1">
+                    <Text className="text-micro font-semibold uppercase tracking-wider text-white">
                       {t("foryou.badgeNew")}
                     </Text>
                   </View>
@@ -483,11 +489,11 @@ export function ForYouFeed() {
 
                 <View className="flex-row flex-wrap items-center gap-1.5">
                   {(item.tags ?? []).slice(0, 2).map((tag) => (
-                    <View key={tag} className="rounded-full px-2.5 py-1" style={{ backgroundColor: "rgba(0,0,0,0.45)" }}>
-                      <Text className="text-caption font-medium text-white/90">{genre(tag)}</Text>
+                    <View key={tag} className="rounded-full bg-white/15 px-2.5 py-1">
+                      <Text className="text-caption font-medium text-white">{genre(tag)}</Text>
                     </View>
                   ))}
-                  {epLabel ? <Text className="text-footnote font-semibold text-white/80">{epLabel}</Text> : null}
+                  {epLabel ? <Text className="text-footnote font-medium text-white/75">{epLabel}</Text> : null}
                 </View>
 
                 {item.synopsis ? (
@@ -501,17 +507,10 @@ export function ForYouFeed() {
             }
             cta={
               item.total_episodes > 1 ? (
-                <Pressable onPress={() => openFullMovie(item)} className="h-11 w-full overflow-hidden rounded-md active:opacity-90">
-                  <LinearGradient
-                    colors={[BRAND.accent, BRAND.accentDeep]}
-                    start={{ x: 0, y: 0 }}
-                    end={{ x: 1, y: 0 }}
-                    style={{ flex: 1, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 8 }}
-                  >
-                    <Play size={16} color="#fff" fill="#fff" />
-                    <Text className="text-body font-semibold text-white">{t("foryou.watchFullMovie")}</Text>
-                  </LinearGradient>
-                </Pressable>
+                <Button variant="primary" size="md" className="w-full gap-2" onPress={() => openFullMovie(item)}>
+                  <PlayGlyph size={16} />
+                  {t("foryou.watchFullMovie")}
+                </Button>
               ) : null
             }
             actionRail={(railBottom) => (

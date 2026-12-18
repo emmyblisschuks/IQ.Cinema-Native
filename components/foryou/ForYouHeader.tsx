@@ -87,15 +87,15 @@ export function ForYouHeader({
               {ready ? (
                 <Animated.View
                   pointerEvents="none"
-                  className="absolute bottom-0 h-[3px] w-7 rounded-full bg-pink"
-                  style={{ left: 0, transform: [{ translateX: underlineX }] }}
+                  className="absolute bottom-0 h-[3px] w-7 rounded-full"
+                  style={{ left: 0, backgroundColor: fg, transform: [{ translateX: underlineX }] }}
                 />
               ) : null}
             </View>
           </ScrollView>
           <View className="-mt-2"><NotificationBell onVideo={onVideo} /></View>
-          <Pressable onPress={onSearch} accessibilityLabel={t("common.search")} hitSlop={8} className="-mt-2 h-8 w-8 items-center justify-center">
-            <Search size={19} color={fg} />
+          <Pressable onPress={onSearch} accessibilityLabel={t("common.search")} hitSlop={8} className="-mt-2 h-9 w-9 items-center justify-center">
+            <Search size={19} strokeWidth={2.25} color={fg} />
           </Pressable>
         </View>
 

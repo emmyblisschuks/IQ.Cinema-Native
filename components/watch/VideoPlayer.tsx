@@ -16,7 +16,8 @@ import { Image } from "expo-image";
 import { useVideoPlayer, VideoView } from "expo-video";
 import { useIsFocused } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Play, Pause, RotateCcw, RotateCw } from "lucide-react-native";
+import { PlayGlyph, PauseGlyph, RewindGlyph, ForwardGlyph } from "./PlayerIcons";
+import { useI18n } from "@/hooks/useI18n";
 import { Text } from "@/components/ui/Text";
 import { Pop } from "@/components/ui/Pop";
 import { Scrim } from "@/components/ui/Scrim";
@@ -107,6 +108,7 @@ export function VideoPlayer({
   cta?: ReactNode;
 }) {
   const insets = useSafeAreaInsets();
+  const { t } = useI18n();
 
   const player = useVideoPlayer(null, (p) => {
     p.loop = false;
@@ -477,10 +479,10 @@ export function VideoPlayer({
     // panel padding + progress row (24) + gap (8) + mb-11 (44) + the part of
     // the title block that sits above the title's own centre line.
     const titleCenterFromBottom = bottomPad + BAR_HEIGHT + 8 + 44 + (blockH - titleH / 2);
-    // Episodes button: 36px icon + 2px gap + 12px label. Its icon centre is
-    // ~32px above the rail's bottom edge; +8 puts it slightly above the
+    // Episodes button: 40px icon + 4px gap + 14px label. Its icon centre is
+    // ~38px above the rail's bottom edge; +8 puts it slightly above the
     // title's centre line.
-    return Math.max(96, Math.round(titleCenterFromBottom - 32 + 8));
+    return Math.max(96, Math.round(titleCenterFromBottom - 38 + 8));
   }, [title, blockH, titleH, bottomPad, cta, ctaH]);
 
   // ------------------------------------------------------------ preview ----
@@ -510,8 +512,8 @@ export function VideoPlayer({
   const flashScale = flash.interpolate({ inputRange: [0, 0.2, 1], outputRange: [0.75, 1, 1] });
 
   // -------------------------------------------------------------- render ---
-  const barTrackH = grow.interpolate({ inputRange: [0, 1], outputRange: [4, 10] });
-  const thumbSize = grow.interpolate({ inputRange: [0, 1], outputRange: [12, 20] });
+  const barTrackH = grow.interpolate({ inputRange: [0, 1], outputRange: [3, 6] });
+  const thumbSize = grow.interpolate({ inputRange: [0, 1], outputRange: [12, 16] });
 
   const fillX = progress.interpolate({ inputRange: [0, 1], outputRange: [-barW, 0] });
   const thumbX = Animated.subtract(Animated.multiply(progress, barW), Animated.multiply(thumbSize, 0.5));
@@ -531,12 +533,12 @@ export function VideoPlayer({
         className="w-full overflow-hidden rounded-full"
         style={{
           height: barTrackH,
-          backgroundColor: dragging ? "rgba(255,255,255,0.6)" : "rgba(255,255,255,0.25)",
+          backgroundColor: dragging ? "rgba(255,255,255,0.3)" : "rgba(255,255,255,0.2)",
         }}
       >
         <Animated.View
           className="h-full w-full rounded-full bg-pink"
-          style={{ transform: [{ translateX: fillX }], opacity: dragging ? 1 : 0.95 }}
+          style={{ transform: [{ translateX: fillX }] }}
         />
       </Animated.View>
       <Animated.View
@@ -548,8 +550,7 @@ export function VideoPlayer({
           height: thumbSize,
           top: Animated.subtract(BAR_HEIGHT / 2, Animated.multiply(thumbSize, 0.5)),
           transform: [{ translateX: thumbX }],
-          borderWidth: dragging ? 4 : 0,
-          borderColor: "rgba(255,51,102,0.6)",
+          borderWidth: 0,
           shadowColor: "#000",
           shadowOpacity: 0.25,
           shadowRadius: 6,
@@ -598,48 +599,49 @@ export function VideoPlayer({
           className="absolute top-0 h-full w-1/2 items-center justify-center gap-1"
           style={[seekFlash.side === "left" ? { left: 0 } : { right: 0 }, { opacity: flashOpacity, transform: [{ scale: flashScale }] }]}
         >
-          {seekFlash.side === "left" ? <RotateCcw size={26} color="#fff" /> : <RotateCw size={26} color="#fff" />}
-          <Text className="text-subhead font-semibold text-white">{SEEK_SECONDS}s</Text>
+          <View className="h-16 w-16 items-center justify-center rounded-full bg-white/15">
+            {seekFlash.side === "left" ? <RewindGlyph seconds={SEEK_SECONDS} size={32} /> : <ForwardGlyph seconds={SEEK_SECONDS} size={32} />}
+          </View>
         </Animated.View>
       ) : null}
 
       {/* Center play/pause — only when paused, or briefly after a tap reveals
           the control layer. */}
       <FadeLayer visible={showControls} style={{ position: "absolute", left: 0, right: 0, top: 0, bottom: 0, alignItems: "center", justifyContent: "center" }}>
-        <View pointerEvents="box-none" className="flex-row items-center gap-8">
+        <View pointerEvents="box-none" className="flex-row items-center gap-10">
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={`Rewind ${SEEK_SECONDS} seconds`}
+            accessibilityLabel={t("player.rewind", { n: SEEK_SECONDS })}
             hitSlop={10}
             onPress={() => seekBy(-SEEK_SECONDS, "left")}
-            className="h-12 w-12 items-center justify-center rounded-full bg-black/45"
-            style={({ pressed }) => (pressed ? { transform: [{ scale: 0.92 }] } : null)}
+            className="h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-black/40"
+            style={({ pressed }) => (pressed ? { transform: [{ scale: 0.9 }] } : null)}
           >
-            <RotateCcw size={22} color="#fff" />
-            <Text className="absolute text-micro font-bold text-white" style={{ marginTop: 1 }}>{SEEK_SECONDS}</Text>
+            <RewindGlyph seconds={SEEK_SECONDS} size={28} />
           </Pressable>
           <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={playing ? t("player.pause") : t("player.play")}
             onPress={() => {
               setIconPulse((n) => n + 1);
               togglePlay();
             }}
-            className="h-16 w-16 items-center justify-center rounded-full bg-black/45"
+            className="h-[72px] w-[72px] items-center justify-center rounded-full border border-white/15 bg-black/40"
             style={({ pressed }) => (pressed ? { transform: [{ scale: 0.95 }] } : null)}
           >
             <Pop active trigger={iconPulse}>
-              {playing ? <Pause size={26} color="#fff" fill="#fff" /> : <Play size={26} color="#fff" fill="#fff" style={{ marginLeft: 2 }} />}
+              {playing ? <PauseGlyph size={32} /> : <View style={{ marginLeft: 2 }}><PlayGlyph size={32} /></View>}
             </Pop>
           </Pressable>
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={`Forward ${SEEK_SECONDS} seconds`}
+            accessibilityLabel={t("player.forward", { n: SEEK_SECONDS })}
             hitSlop={10}
             onPress={() => seekBy(SEEK_SECONDS, "right")}
-            className="h-12 w-12 items-center justify-center rounded-full bg-black/45"
-            style={({ pressed }) => (pressed ? { transform: [{ scale: 0.92 }] } : null)}
+            className="h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-black/40"
+            style={({ pressed }) => (pressed ? { transform: [{ scale: 0.9 }] } : null)}
           >
-            <RotateCw size={22} color="#fff" />
-            <Text className="absolute text-micro font-bold text-white" style={{ marginTop: 1 }}>{SEEK_SECONDS}</Text>
+            <ForwardGlyph seconds={SEEK_SECONDS} size={28} />
           </Pressable>
         </View>
       </FadeLayer>
@@ -660,7 +662,7 @@ export function VideoPlayer({
         <Image
           source={require("@/assets/watermark.png")}
           pointerEvents="none"
-          style={{ position: "absolute", left: 14, bottom: insets.bottom + 52, width: 32, height: 32, borderRadius: 6, opacity: 0.55, zIndex: 10 }}
+          style={{ position: "absolute", left: 14, bottom: (embedded ? 0 : insets.bottom) + 52, width: 32, height: 32, borderRadius: 6, opacity: 0.55, zIndex: 10 }}
           contentFit="cover"
         />
       ) : null}
@@ -682,7 +684,7 @@ export function VideoPlayer({
           style={{ bottom: panelH - 20 }}
         >
           <View
-            className="overflow-hidden rounded-md border border-white/25 bg-black"
+            className="overflow-hidden rounded-md border border-white/20 bg-black"
             style={{ width: PREVIEW_W, height: PREVIEW_H }}
           >
             {storyboardUrl && layout && previewFrame ? (
@@ -701,8 +703,8 @@ export function VideoPlayer({
               />
             ) : null}
           </View>
-          <View className="rounded-full bg-black/70 px-2.5 py-1">
-            <Text className="text-caption font-semibold text-white">
+          <View className="rounded-full bg-black/60 px-2.5 py-1">
+            <Text className="text-caption font-semibold text-white" style={{ fontVariant: ["tabular-nums"] }}>
               {formatTime(scrubTime)} / {formatTime(duration)}
             </Text>
           </View>
@@ -758,8 +760,8 @@ export function VideoPlayer({
               className="text-caption font-medium"
               style={{
                 minWidth: 34,
-                color: dragging ? "#fff" : "rgba(255,255,255,0.9)",
-                transform: [{ scale: dragging ? 1.1 : 1 }],
+                color: dragging ? "#fff" : "rgba(255,255,255,0.75)",
+                fontVariant: ["tabular-nums"],
               }}
             >
               {formatTime(clock)}
@@ -769,8 +771,8 @@ export function VideoPlayer({
               className="text-right text-caption font-medium"
               style={{
                 minWidth: 34,
-                color: dragging ? "#fff" : "rgba(255,255,255,0.9)",
-                transform: [{ scale: dragging ? 1.1 : 1 }],
+                color: dragging ? "#fff" : "rgba(255,255,255,0.75)",
+                fontVariant: ["tabular-nums"],
               }}
             >
               {formatTime(duration)}

@@ -1,9 +1,10 @@
 import { BRAND } from "@/lib/theme";
 import type { ReactNode } from "react";
 import { Pressable, View } from "react-native";
-import { Bookmark, MessageCircle, Layers } from "lucide-react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ShareIcon } from "@/components/watch/ShareIcon";
+import { BookmarkGlyph, CommentGlyph, EpisodesGlyph } from "@/components/watch/PlayerIcons";
+import { Pop } from "@/components/ui/Pop";
 import { Text } from "@/components/ui/Text";
 import { formatCount } from "@/lib/format";
 import { useI18n } from "@/hooks/useI18n";
@@ -37,15 +38,18 @@ function RailButton({
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={onPress}
-      className="items-center gap-0.5"
+      accessibilityState={active === undefined ? undefined : { selected: active }}
+      className="w-14 items-center gap-1"
       style={({ pressed }) => (pressed ? { transform: [{ scale: 0.9 }] } : null)}
     >
-      <View className="h-9 w-9 items-center justify-center" style={[iconShadow, active ? { transform: [{ scale: 1.05 }] } : null]}>
-        {icon}
-      </View>
+      <Pop active={!!active}>
+        <View className="h-10 w-10 items-center justify-center" style={iconShadow}>
+          {icon}
+        </View>
+      </Pop>
       <Text
-        className="text-footnote font-semibold leading-none text-white"
-        style={{ textShadowColor: "rgba(0,0,0,0.6)", textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 3 }}
+        className="text-caption font-semibold leading-none text-white"
+        style={{ textShadowColor: "rgba(0,0,0,0.6)", textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 3, fontVariant: ["tabular-nums"] }}
       >
         {showLabel ? label : formatCount(count ?? 0)}
       </Text>
@@ -82,19 +86,19 @@ export function ActionRail({
   return (
     <View
       pointerEvents="box-none"
-      className="absolute right-3 z-20 items-center gap-1"
+      className="absolute right-1.5 z-20 items-center gap-4"
       style={{ bottom: bottom ?? insets.bottom + 96 }}
     >
       <RailButton
-        icon={<Bookmark size={32} color={saved ? BRAND.gold : "#fff"} fill={saved ? BRAND.gold : "none"} />}
+        icon={<BookmarkGlyph size={32} color={saved ? BRAND.gold : "#fff"} />}
         count={saveCount}
         active={saved}
         label={saved ? t("watch.removeFromList") : t("watch.saveToList")}
         onPress={onToggleSave}
       />
-      <RailButton icon={<MessageCircle size={31} color="#fff" />} count={commentCount} label={t("watch.viewComments")} onPress={onOpenComments} />
-      <RailButton icon={<ShareIcon size={30} />} count={shareCount} label={t("watch.share")} showLabel onPress={onShare} />
-      <RailButton icon={<Layers size={30} color="#fff" />} label={t("title.episodes")} showLabel onPress={onOpenEpisodes} />
+      <RailButton icon={<CommentGlyph size={32} />} count={commentCount} label={t("watch.viewComments")} onPress={onOpenComments} />
+      <RailButton icon={<ShareIcon size={29} />} count={shareCount} label={t("watch.share")} showLabel onPress={onShare} />
+      <RailButton icon={<EpisodesGlyph size={32} />} label={t("title.episodes")} showLabel onPress={onOpenEpisodes} />
     </View>
   );
 }
